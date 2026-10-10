@@ -1,0 +1,50 @@
+[
+  {
+    "file": "connector_bj_yearbook2025.json",
+    "reason": "Internal Error ()\n【turn295305view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/lefte.htm\",\"lineno\":null}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/lefte.htm: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_sh_existing_sales_history_direct.json",
+    "reason": "Internal Error ()\n【turn549574view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://tjj.sh.gov.cn/tjnj/2025tjnj/C1807.htm\",\"lineno\":null}); Total lines: 1\nL0: URL https://tjj.sh.gov.cn/tjnj/2025tjnj/C1807.htm is not accessible via this tool.\n"
+  },
+  {
+    "file": "connector_bj_district_income.json",
+    "reason": "Internal Error ()\n【turn347710view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":42}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/2-13.xls: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_bj_foreign_pop.json",
+    "reason": "Internal Error ()\n【turn113519view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":31}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/2-02.xls: (400) Unsupported content-type: application/vnd.ms-excel\n"
+  },
+  {
+    "file": "connector_bj_district_gdp.json",
+    "reason": "Internal Error ()\n【turn113519view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":33}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/2-04.xls: (400) Unsupported content-type: application/vnd.ms-excel\n"
+  },
+  {
+    "file": "connector_nbs_202608.json",
+    "reason": "Internal Error ()\n【turn635880view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965304.html\",\"lineno\":null}); Total lines: 1\nL0: Failed to fetch https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965304.html: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_bj_district_population.json",
+    "reason": "Internal Error ()\n【turn347710view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":30}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/2-01.xls: (400) Unsupported content-type: application/vnd.ms-excel\n"
+  },
+  {
+    "file": "connector_nbs_202607.json",
+    "reason": "Internal Error ()\n【turn590813view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965050.html\",\"lineno\":null}); Total lines: 1\nL0: Failed to fetch https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965050.html: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_sh_census2020.json",
+    "reason": "Internal Error ()\n【turn682814view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://tjj.sh.gov.cn/tjxw/20210517/4254aba799c840d2a54f9ef82858bcf5.html\",\"lineno\":null}); Total lines: 1\nL0: Failed to fetch https://tjj.sh.gov.cn/tjxw/20210517/4254aba799c840d2a54f9ef82858bcf5.html: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_bj_district_employment.json",
+    "reason": "Internal Error ()\n【turn113519view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":65}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/3-07.xls: (400) Timeout fetching\n"
+  },
+  {
+    "file": "connector_bj_district_supply.json",
+    "reason": "Internal Error ()\n【turn113519view0】 [wordlim: 200] Source: click({\"ref_id\":\"turn823887view0\",\"id\":73}); Total lines: 1\nL0: Failed to fetch https://hgk.tjj.beijing.gov.cn/2025qynj/qynj/zk/html/3-15.xls: (400) Unsupported content-type: application/vnd.ms-excel\n"
+  },
+  {
+    "file": "connector_extra_2.json",
+    "reason": "Internal Error ()\n【turn286117view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962319.html\",\"lineno\":null}); Total lines: 1\nL0: Failed to fetch https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962319.html: (400) Timeout fetching\n"
+  }
+]

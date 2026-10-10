@@ -1,0 +1,54 @@
+{
+  "validated_at": "2026-10-10T15:02:21.587331+08:00",
+  "data_checks": {
+    "official_70city_202506_numeric_matches": 210,
+    "source_file_hashes_checked": 27,
+    "unique_keys_checked": [
+      "city-year-metric-vintage",
+      "district-year-metric-vintage",
+      "month-city"
+    ],
+    "nonnegative_district_values": true,
+    "published_before_available": true,
+    "sh_bj_2024_district_population_sums_match_city": true,
+    "supplement_sqlite_quick_check": "ok",
+    "raw_sh_stable_during_read": true
+  },
+  "report_ui": {
+    "errors": [],
+    "collisions": [
+      {
+        "slide": "补齐区域基本面，估值与Alpha仍需要成交证据",
+        "overlap": false
+      },
+      {
+        "slide": "北京已有十年区级面板，上海区级历史还需延展",
+        "overlap": false
+      },
+      {
+        "slide": "指数可以做宏观背景，不能充当小区成交收益",
+        "overlap": false
+      },
+      {
+        "slide": "规划与土地先保证口径，再做空间因子",
+        "overlap": false
+      },
+      {
+        "slide": "四项P0缺口决定模型能否进入决策",
+        "overlap": false
+      },
+      {
+        "slide": "模型顺序：成交估值 → 相对收益验证 → 家庭配置",
+        "overlap": false
+      }
+    ],
+    "overview": true,
+    "editable": "true",
+    "saved": true,
+    "download": "京沪房价量化_数据缺口核验.html",
+    "zoom": true,
+    "fullscreen": true,
+    "printSlides": 6
+  },
+  "note": "All report interactions verified after awaiting fullscreen completion. Main DB was read only."
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "house-price-quant-local"
+version = "0.2.0"
+description = "Local durable housing observations and read-only research MCP"
+requires-python = ">=3.11"
+dependencies = ["beautifulsoup4>=4.12,<5", "mcp>=1.12,<2", "playwright>=1.50,<2"]
+
+[project.optional-dependencies]
+finance = ["pandas>=2.2,<3", "requests>=2.32,<3", "akshare>=1.16,<2", "tushare>=1.4,<2"]
+dev = ["pytest>=8.4,<10"]
+
+[project.scripts]
+housequant = "housequant.cli:main"
+housequant-mcp = "housequant.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["housequant*"]

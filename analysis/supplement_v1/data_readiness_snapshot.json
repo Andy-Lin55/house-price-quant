@@ -1,0 +1,166 @@
+{
+  "as_of": "2026-10-10T15:02:21.587331+08:00",
+  "main_db_quick_check": "ok",
+  "main_db_rows": {
+    "fact_macro_panel": 690,
+    "fact_listing_snapshot": 30,
+    "meta_snapshot_log": 1,
+    "fact_estate_index_daily": 5714,
+    "dim_developer": 102,
+    "fact_developer_daily": 80813,
+    "fact_developer_fina": 780,
+    "fact_rent_snapshot": 76,
+    "meta_rent_slice_log": 17,
+    "fact_land_auction": 2056
+  },
+  "listing_city_counts": {
+    "bj": 30
+  },
+  "listing_snapshot_dates": [
+    "2026-10-10"
+  ],
+  "rent_city_counts": {
+    "bj": 30,
+    "sh": 46
+  },
+  "listing_missing_coords": 30,
+  "macro_fields": [
+    {
+      "field": "nbs_price_index_mom",
+      "non_null": 74,
+      "min_month": "2022-06-01",
+      "max_month": "2025-06-01"
+    },
+    {
+      "field": "nbs_price_index_yoy",
+      "non_null": 74,
+      "min_month": "2022-06-01",
+      "max_month": "2025-06-01"
+    },
+    {
+      "field": "lpr_5y",
+      "non_null": 172,
+      "min_month": "2019-08-01",
+      "max_month": "2026-09-01"
+    },
+    {
+      "field": "first_mortgage_rate",
+      "non_null": 172,
+      "min_month": "2019-08-01",
+      "max_month": "2026-09-01"
+    },
+    {
+      "field": "m2_yoy",
+      "non_null": 686,
+      "min_month": "1998-02-01",
+      "max_month": "2026-08-01"
+    },
+    {
+      "field": "credit_impulse",
+      "non_null": 250,
+      "min_month": "2015-12-01",
+      "max_month": "2026-04-01"
+    },
+    {
+      "field": "land_premium_rate",
+      "non_null": 0,
+      "min_month": "",
+      "max_month": ""
+    },
+    {
+      "field": "population_inflow",
+      "non_null": 0,
+      "min_month": "",
+      "max_month": ""
+    },
+    {
+      "field": "policy_event",
+      "non_null": 0,
+      "min_month": "",
+      "max_month": ""
+    },
+    {
+      "field": "nbs_secondhand_index_mom",
+      "non_null": 376,
+      "min_month": "2011-01-01",
+      "max_month": "2026-08-01"
+    },
+    {
+      "field": "nbs_secondhand_index_yoy",
+      "non_null": 376,
+      "min_month": "2011-01-01",
+      "max_month": "2026-08-01"
+    },
+    {
+      "field": "nbs_secondhand_index_fixed",
+      "non_null": 168,
+      "min_month": "2011-01-01",
+      "max_month": "2022-12-01"
+    },
+    {
+      "field": "real_estate_climate_idx",
+      "non_null": 652,
+      "min_month": "1998-01-01",
+      "max_month": "2025-12-01"
+    },
+    {
+      "field": "m1_yoy",
+      "non_null": 448,
+      "min_month": "2008-01-01",
+      "max_month": "2026-08-01"
+    },
+    {
+      "field": "m1_m2_scissors",
+      "non_null": 448,
+      "min_month": "2008-01-01",
+      "max_month": "2026-08-01"
+    },
+    {
+      "field": "fai_yoy",
+      "non_null": 272,
+      "min_month": "2013-03-01",
+      "max_month": "2026-08-01"
+    }
+  ],
+  "sh_land_raw_changed_during_read": false,
+  "sh_land_raw_sha256": "ea513eeb9082eccd41c13e2da4105e3d02f20ae139f5fb8f58ffd4da9ef07172",
+  "sh_land_raw_rows": 400,
+  "land_city_counts": {
+    "bj": 2056,
+    "sh": 400
+  },
+  "land_premium_usable_by_city": {
+    "bj": 748,
+    "sh": 101
+  },
+  "rent_whole_units": {
+    "bj": 26,
+    "sh": 27
+  },
+  "complete_macro_city_months": {
+    "bj": 67,
+    "sh": 67
+  },
+  "model_training_transaction_rows": 0,
+  "supplement_rows": {
+    "city_annual": 151,
+    "district_fundamentals": 1002,
+    "price_index_70city": 2590,
+    "planning_events": 206,
+    "land_quality": 2456,
+    "land_monthly": 168
+  },
+  "cross_checks": {
+    "june_2025_70city_mom_yoy_ytd": "210/210 matched",
+    "district_population_sh2024_sum": 2480.26,
+    "district_population_bj2024_sum": 2183.2
+  },
+  "caveats": [
+    "最新年鉴包含历史修订，采集日可见不等于历史可见",
+    "全市GDP与各区GDP不要求求和",
+    "原宏观有效月份67/城并非134份独立全国政策实验",
+    "规划名单中的建成是年度目标，不能视为已开通",
+    "土地统计为已见子集，住宅相关可能含混合用途",
+    "不能由缺少成交标签的数据验证投资Alpha"
+  ]
+}

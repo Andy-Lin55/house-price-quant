@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+data/
+db/*.db*
+.profiles/
+exports/
+.superpowers/
+*.egg-info/
+.pytest_cache/
+
+db/**/*.db*
+backups/
+.DS_Store
+build/
+*.egg-info/
+.profiles/
