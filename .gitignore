@@ -1,16 +1,25 @@
 __pycache__/
 .venv/
-data/
-db/*.db*
 .profiles/
 exports/
 .superpowers/
 *.egg-info/
 .pytest_cache/
-
-db/**/*.db*
+build/
 backups/
 .DS_Store
-build/
-*.egg-info/
-.profiles/
+
+# 数据库文件
+db/*.db*
+db/**/*.db*
+
+# 数据目录默认排除, 但保留 fangdi 官方增量数据(云端定时抓取回传)
+data/*
+!data/processed/
+!data/raw/
+data/processed/*
+!data/processed/fangdi/
+data/raw/*
+!data/raw/sh/
+data/raw/sh/*
+!data/raw/sh/fangdi_*.json

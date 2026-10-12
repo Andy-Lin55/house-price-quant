@@ -10,10 +10,39 @@ from urllib.parse import urlsplit,urljoin
 from .parse import parse_page
 from .store import public_url
 
+def load_cookies(path):
+    """Read a user-supplied local cookie export, restricted to Lianjia domains."""
+    import json
+    try:
+        p=Path(path)
+        if p.stat().st_size>1024*1024:raise ValueError('cookie file too large')
+        data=json.loads(p.read_text(encoding='utf-8-sig'))
+    except (json.JSONDecodeError,UnicodeError):raise ValueError('invalid cookie JSON') from None
+    cookies=data.get('cookies') if isinstance(data,dict) else data
+    if not isinstance(cookies,list) or not cookies:raise ValueError('cookie JSON must contain a nonempty array')
+    result=[]
+    for c in cookies:
+        if not isinstance(c,dict) or not isinstance(c.get('name'),str) or not isinstance(c.get('value'),str):raise ValueError('invalid cookie fields')
+        domain=str(c.get('domain') or '').lstrip('.')
+        url=c.get('url');host=urlsplit(url).hostname if isinstance(url,str) else domain
+        if not host or not (host=='lianjia.com' or host.endswith('.lianjia.com')):raise ValueError('cookie import only supports Lianjia domains')
+        clean={k:c[k] for k in ('name','value','expires','httpOnly','secure','sameSite') if k in c}
+        if url:
+            parts=urlsplit(url)
+            if parts.scheme!='https' or parts.username or parts.password or parts.port not in (None,443):raise ValueError('cookie URL must be Lianjia HTTPS')
+            clean['url']=url
+        else:
+            clean['domain']=c['domain'];clean['path']=c.get('path','/')
+            if not isinstance(clean['path'],str) or not clean['path'].startswith('/'):raise ValueError('invalid cookie path')
+        if 'expirationDate' in c and 'expires' not in clean:clean['expires']=c['expirationDate']
+        result.append(clean)
+    return result
+
 class ProfileLock:
     def __init__(self,path):self.path=Path(path);self.fd=None
     def __enter__(self):
         self.path.mkdir(parents=True,exist_ok=True,mode=0o700)
+        os.chmod(self.path,0o700)
         self.fd=(self.path/'.collector.lock').open('a')
         try:fcntl.flock(self.fd.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:self.fd.close();raise RuntimeError('browser profile already in use')
@@ -98,15 +127,20 @@ async def collect_pages(store,rid,page,*,delay=45,on_action=None):
         store.set_state(rid,'PARTIAL','UNKNOWN_PAGINATION');return 'PARTIAL'
     return store.finish(rid,capped=total>r['end_page'] or total>=100,total_pages=total)
 
-async def run_browser(store,rid,profile,*,headless=False,delay=45,interactive=True):
+async def run_browser(store,rid,profile,*,headless=False,delay=15,interactive=True,cookies_file=None,browser_choice='chromium'):
+    if browser_choice not in {'chromium','chrome','msedge'}:raise ValueError('unsupported browser')
     from playwright.async_api import async_playwright
+    cookies=load_cookies(cookies_file) if cookies_file else None
     async def human(state,page,run_id):
         print(f'{state}: 请在当前窗口处理登录/验证，完成后在此输入 continue；输入 stop 保存进度退出。',flush=True)
         return (await asyncio.to_thread(input)).strip().lower()=='continue'
     with ProfileLock(profile):
         async with async_playwright() as pw:
-            context=await pw.chromium.launch_persistent_context(str(Path(profile).resolve()),headless=headless,locale='zh-CN')
+            options={'headless':headless,'locale':'zh-CN'}
+            if browser_choice!='chromium':options['channel']=browser_choice
+            context=await pw.chromium.launch_persistent_context(str(Path(profile).resolve()),**options)
             try:
+                if cookies:await context.add_cookies(cookies)
                 page=context.pages[0] if context.pages else await context.new_page()
                 return await collect_pages(store,rid,page,delay=delay,on_action=human if interactive and not headless else None)
             finally:await context.close()

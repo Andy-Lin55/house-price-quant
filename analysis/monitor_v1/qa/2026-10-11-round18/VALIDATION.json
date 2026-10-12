@@ -1,0 +1,49 @@
+{
+  "collected_at": "2026-10-11T12:17:38.048489+08:00",
+  "candidate_entries": 168,
+  "candidate_distinct_city_names": 141,
+  "candidate_distinct_city_names_by_city": {
+    "bj": 55,
+    "sh": 86
+  },
+  "rent_source_version_rows": 401,
+  "exact_name_overlap_distinct": 3,
+  "exact_name_overlap_names": [
+    {
+      "city": "bj",
+      "community": "金玉府",
+      "rent_source_version_rows": 12
+    },
+    {
+      "city": "sh",
+      "community": "华骥苑",
+      "rent_source_version_rows": 1
+    },
+    {
+      "city": "sh",
+      "community": "海尚东苑",
+      "rent_source_version_rows": 1
+    }
+  ],
+  "scope": "Existing saved data only. Exact string comparison is a triage proxy, not verified community coverage or comparable rent yield. Aliases remain unverified.",
+  "inputs": [
+    {
+      "local_file": "data/monitor/community_candidates.csv",
+      "sha256": "30419718c74b1d19de1b4bab5e7c7c4ba635cca7be0314a8d7887c79c0eeb8a5",
+      "snapshot_file": "analysis/monitor_v1/qa/2026-10-11-round18/inputs/community_candidates.csv"
+    },
+    {
+      "local_file": "data/monitor/synced_rent_observations.csv",
+      "sha256": "a825f2c7d4d73d5c15e77057893c2e50d1237be7169649fa69cd81f632511be9",
+      "pre_supplement_sha256": "e5783435f7c62eb4a806945e7510b7b11eb350c9a3514390b050de78d86d5d59",
+      "snapshot_file": "analysis/monitor_v1/qa/2026-10-11-round18/inputs/synced_rent_observations.csv"
+    }
+  ],
+  "output": {
+    "local_file": "analysis/monitor_v1/qa/2026-10-11-round18/candidate_rent_name_overlap.csv",
+    "sha256": "7cd3e9aae18ea02d25a13af78058b36a0f52624262fde285f8c197fa5bc82571"
+  },
+  "pre_supplement_rent_source_version_rows": 398,
+  "refreshed_at": "2026-10-11T12:24:02.418136+08:00",
+  "post_supplement_addition_scope": "3 base-name 丰庄十四街坊 candidates retained with provider full names; no change to strict exact-name overlap or verified identity."
+}

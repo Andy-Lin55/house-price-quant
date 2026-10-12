@@ -53,7 +53,7 @@ def main(argv=None):
         sub=commands.add_parser(cmd);sub.add_argument('path',type=Path);sub.add_argument('--city',choices=['bj','sh'],required=True);sub.add_argument('--dataset',choices=['listing','rent'],default='listing')
         if cmd=='import-csv':sub.add_argument('--date',required=True)
         else:sub.add_argument('--url',required=True);sub.add_argument('--page',type=int,default=1)
-    crawl=commands.add_parser('crawl');crawl.add_argument('--city',required=True,choices=['bj','sh']);crawl.add_argument('--dataset',choices=['listing','rent'],default='listing');crawl.add_argument('--url');crawl.add_argument('--start-page',type=int,default=1);crawl.add_argument('--max-pages',type=int,default=10);crawl.add_argument('--run-id');crawl.add_argument('--profile',type=Path,default=ROOT/'.profiles'/'lianjia');crawl.add_argument('--headless',action='store_true');crawl.add_argument('--delay',type=float,default=45)
+    crawl=commands.add_parser('crawl');crawl.add_argument('--city',required=True,choices=['bj','sh']);crawl.add_argument('--dataset',choices=['listing','rent'],default='listing');crawl.add_argument('--url');crawl.add_argument('--start-page',type=int,default=1);crawl.add_argument('--max-pages',type=int,default=10);crawl.add_argument('--run-id');crawl.add_argument('--profile',type=Path);crawl.add_argument('--browser',choices=['chromium','chrome','msedge'],default='chromium');crawl.add_argument('--headless',action='store_true');crawl.add_argument('--delay',type=float,default=15);crawl.add_argument('--cookies-file',type=Path)
     for cmd in ('query','export'):
         sub=commands.add_parser(cmd);sub.add_argument('--city',choices=['bj','sh']);sub.add_argument('--dataset',choices=['listing','rent','macro','land','estate_index','developer_daily','developer_financial_legacy','city_annual','district_fundamentals','price_index_70city','planning_events','land_quality','land_monthly'],default='listing');sub.add_argument('--run-id');sub.add_argument('--date-from');sub.add_argument('--date-to');sub.add_argument('--all-history',action='store_true')
         if cmd=='export':sub.add_argument('--format',choices=['csv','jsonl'],default='csv')
@@ -92,7 +92,8 @@ def main(argv=None):
                 if a.run_id:s.validate_resume(a.run_id,dataset=a.dataset,city=a.city,scope=scope,start_page=a.start_page,end_page=end);rid=a.run_id
                 else:rid=s.create_run(dataset=a.dataset,city=a.city,scope=scope,start_page=a.start_page,end_page=end)
                 print('run_id='+rid,file=sys.stderr,flush=True)
-                state=asyncio.run(run_browser(s,rid,a.profile,headless=a.headless,delay=a.delay))
+                profile=a.profile or ROOT/'.profiles'/('lianjia' if a.browser=='chromium' else 'lianjia-'+a.browser)
+                state=asyncio.run(run_browser(s,rid,profile,headless=a.headless,delay=a.delay,cookies_file=a.cookies_file,browser_choice=a.browser))
                 exported=Research(s.path,a.exports).export(dataset=a.dataset,run_id=rid,latest=False)
                 result={'run_id':rid,'status':state,'rows':len(s.rows(rid)),'export':exported}
         print(json.dumps(result,ensure_ascii=False,indent=2));return 0

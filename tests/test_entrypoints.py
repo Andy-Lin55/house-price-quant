@@ -49,3 +49,21 @@ def test_installed_package_default_paths_use_project_not_site_packages(tmp_path)
     module=root/'.venv/lib/python3.11/site-packages/housequant/cli.py'
     assert default_project_root(module,root/'.venv')==root
     assert default_project_root(root/'housequant/cli.py',root/'.venv')==root
+
+def test_switching_browser_keeps_existing_session_separate(monkeypatch,tmp_path):
+    import housequant.cli as cli
+    import housequant.browser as browser
+    monkeypatch.setattr(cli,'ROOT',tmp_path)
+    old=tmp_path/'.profiles/lianjia';old.mkdir(parents=True)
+    (old/'session.marker').write_text('existing-session')
+    async def local_browser_boundary(store,rid,profile,**kwargs):
+        # Substitute only the external browser; real CLI/store/export still run.
+        profile.mkdir(parents=True,exist_ok=True)
+        (profile/'session.marker').write_text('new-session')
+        store.set_state(rid,'ACTION_REQUIRED','CAPTCHA')
+        return 'ACTION_REQUIRED'
+    monkeypatch.setattr(browser,'run_browser',local_browser_boundary)
+    assert cli.main(['--db',str(tmp_path/'house.db'),'--exports',str(tmp_path/'exports'),
+                     'crawl','--city','sh','--max-pages','2','--browser','msedge'])==0
+    assert (old/'session.marker').read_text()=='existing-session'
+    assert (tmp_path/'.profiles/lianjia-msedge/session.marker').read_text()=='new-session'

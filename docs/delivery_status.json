@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-10-10T08:17:45.006504+00:00",
+  "local_destination": "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/房价数据/2026-10-10",
+  "delivery": "Saved and hash verified in local OneDrive sync folder; remote cloud sync not verified",
+  "files": [
+    {
+      "dataset": "listing",
+      "rows": 90,
+      "file": "挂牌观察_北京上海_listing_348783bab33941a7b2b5f1905a8ba673.csv",
+      "quality_file": "挂牌观察_北京上海_listing_348783bab33941a7b2b5f1905a8ba673.quality.json",
+      "sha256": "ed1befb0c3cecfd5ebb39aacf7673115951fbdd73dd4f30814b7ff69f63de375"
+    },
+    {
+      "dataset": "rent",
+      "rows": 76,
+      "file": "租赁观察_旧数据覆盖未知_rent_621398a6fe0a4e64b51d4a559a1ee9b5.csv",
+      "quality_file": "租赁观察_旧数据覆盖未知_rent_621398a6fe0a4e64b51d4a559a1ee9b5.quality.json",
+      "sha256": "365b27fc9b49c81fd832c82fd54c1fba08f2baaa7711bf8e260dfbc23f9239ce"
+    },
+    {
+      "dataset": "macro",
+      "rows": 690,
+      "file": "宏观月度_历史发布版本待核验_macro_89b5fe25ec924feebf87189b5548d1c7.csv",
+      "quality_file": "宏观月度_历史发布版本待核验_macro_89b5fe25ec924feebf87189b5548d1c7.quality.json",
+      "sha256": "64d55ce4eca2842632e3c76dd66750290e8164eeee4755e3943a22a949c5a2b4"
+    },
+    {
+      "dataset": "price_index_70city",
+      "rows": 2590,
+      "file": "70城房价指数_镜像来源待核验_price_index_70city_6e996fb6e8d14e82818d1ac8366a3953.csv",
+      "quality_file": "70城房价指数_镜像来源待核验_price_index_70city_6e996fb6e8d14e82818d1ac8366a3953.quality.json",
+      "sha256": "ef13f7d0eb23cdfe0a98f3632c8d13f512a77624cc3695994c032e799766744a"
+    },
+    {
+      "dataset": "land",
+      "rows": 2056,
+      "file": "土地交易_现有数据_land_841c6823f1a14efdab286612ae83c955.csv",
+      "quality_file": "土地交易_现有数据_land_841c6823f1a14efdab286612ae83c955.quality.json",
+      "sha256": "d5bc8db430a2cfb9a870dae22caddc96b1fab92d7e8dd22b61ff536b990812a6"
+    },
+    {
+      "dataset": "developer_daily",
+      "rows": 80813,
+      "file": "地产股日行情_历史成分复权待核验_developer_daily_e03797d4649f4543a699fdc0cdde88f1.csv",
+      "quality_file": "地产股日行情_历史成分复权待核验_developer_daily_e03797d4649f4543a699fdc0cdde88f1.quality.json",
+      "sha256": "25ba47118d578d4634dbf2add6f04070b723e77405efd5243021a7df1b4f3ea4"
+    }
+  ],
+  "housing_limits": "上海60个独立挂牌来自两页人工浏览器采样；北京30个旧挂牌覆盖未知；重复观察不会增加独立房源数",
+  "collection_status": "专用 Playwright 任务已保存第一页30条，第二页验证码暂停，专用窗口登录未完成。持久化Cookie与15秒分页配置已部署，尚未完成20页持续实测",
+  "mcp": "global local Codex house_price_quant, 8 tools; real stdio checked outside project directory",
+  "tests": "67 offline/protocol tests passed",
+  "cloud_execution": "not deployed; local OneDrive folder does not prevent computer sleep stopping collection"
+}

@@ -1,0 +1,44 @@
+name: fangdi-daily-collect
+
+# 每日 22:30 UTC (北京时间次日6:30, fangdi 6:00更新后) 抓上海官方二手房成交数据
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 每日 UTC 22:30 = 北京 06:30
+  workflow_dispatch: {}      # 允许手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+      - name: Install deps + Playwright chromium
+        run: |
+          $HOME/.local/bin/uv pip install --system playwright pandas
+          python -m playwright install --with-deps chromium
+
+      - name: Run fangdi collector
+        run: python crawler/fangdi_daily.py
+
+      - name: Commit data back (增量CSV, 可入git)
+        run: |
+          git config user.name "fangdi-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/processed/fangdi/*.csv data/raw/sh/fangdi_*.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "fangdi daily collect $(date +%F)"
+            git push
+          else
+            echo "no new data"
+          fi

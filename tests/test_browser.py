@@ -85,3 +85,17 @@ def test_resume_after_terminal_commit_before_finish(tmp_path):
         async def goto(self,*args,**kwargs):raise AssertionError('terminal saved page must not refetch or go to page 3')
     assert asyncio.run(collect_pages(s,rid,NoNavigation(),delay=0))=='COMPLETED'
     assert s.done_pages(rid)==[1,2]
+
+def test_cookie_import_accepts_lianjia_only_and_never_returns_other_domains(tmp_path):
+    from housequant.browser import load_cookies
+    import json
+    p=tmp_path/'cookies.json'
+    p.write_text(json.dumps({'cookies':[{'name':'test','value':'local-test','domain':'.lianjia.com','path':'/','secure':True,'httpOnly':True}]}))
+    assert load_cookies(p)[0]['domain']=='.lianjia.com'
+    p.write_text(json.dumps([{'name':'test','value':'local-test','domain':'.other.example','path':'/'}]))
+    with pytest.raises(ValueError,match='Lianjia|链家'):load_cookies(p)
+
+def test_invalid_cookie_input_fails_before_browser_launch(tmp_path):
+    from housequant.browser import load_cookies
+    p=tmp_path/'bad.json';p.write_text('{broken')
+    with pytest.raises(ValueError,match='JSON'):load_cookies(p)

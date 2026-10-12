@@ -1,0 +1,11 @@
+{
+  "command": "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant/.venv/bin/python",
+  "args": [
+    "-m",
+    "housequant.mcp_server",
+    "--db",
+    "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant/db/house.db",
+    "--exports",
+    "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant/exports"
+  ]
+}

@@ -1,6 +1,6 @@
 # 本地房价研究工具 v0.2
 
-用途：在本机保存链家公开挂牌和租赁观察，供 Codex 查询及批量导出。北京、上海共用采集器。数据和登录会话留在本机。
+用途：在本机保存链家公开挂牌和租赁观察，供 Codex 查询及批量导出。北京、上海共用采集器。研究数据保存在统一 OneDrive 工作目录，运行环境和登录会话按设备管理。
 
 ## 已实现
 
@@ -13,7 +13,7 @@
 
 ## 使用
 
-本地部署目录为 `/Users/360qf/Downloads/house_price_quant`。以下操作在该目录进行：
+本地部署目录为 `/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant`。以下操作在该目录进行：
 
 ```sh
 .venv/bin/housequant init
@@ -30,7 +30,17 @@
 .venv/bin/housequant export --dataset developer_daily --format jsonl
 ```
 
-`--url` 可指定页面中实际观察到的公开区域筛选地址。每次默认最多 10 页，建议先做 2 页限量试运行；默认页间隔 45 秒。跨日试验请每次创建新任务，同任务恢复才使用旧编号。
+`--url` 可指定页面中实际观察到的公开区域筛选地址。每次默认最多 10 页，建议先做 2 页限量试运行；默认页间隔 15 秒，可通过 `--delay` 调整；此速度尚未通过登录后连续多页实测。跨日试验请每次创建新任务，同任务恢复才使用旧编号。
+
+可用 `--cookies-file /本机路径/cookies.json` 导入仅含链家域名的 Cookie 数组或 Playwright 登录状态文件中的 cookies；优先在专用采集窗口登录一次，由浏览器保存完整会话。Cookie 文件不要贴到聊天或上传代码仓库。
+
+若普通浏览器可访问而 Chrome for Testing 采集窗口遇到验证服务错误，可做一次正式浏览器对照：
+
+```sh
+.venv/bin/housequant crawl --city sh --max-pages 2 --browser msedge --delay 45
+```
+
+`--browser` 支持 `chromium`（默认）、`chrome` 和 `msedge`；正式浏览器须已安装。Edge 默认使用 `.profiles/lianjia-msedge`，Chrome 使用 `.profiles/lianjia-chrome`，不会读取个人日常浏览器配置，也不会覆盖原采集会话。验证及登录仍由用户完成；浏览器切换不能保证解除限制。缺少所选浏览器时直接失败，不自动改用其他浏览器。请勿把 `--profile` 指向日常浏览器的个人配置目录。
 
 ## Codex 连接
 
@@ -55,3 +65,7 @@
 当前已确认浏览器上海第一页、验证后的第二页可解析。人工浏览器导入与自动采集器恢复测试分别记录，不能当作同一项生产运行证明。跨日 3 天 / 7 次会话的稳定性证据仍待实际运行；本版本不承诺无人值守稳定取数。
 
 采集会话在 `.profiles/lianjia`，公开页证据在 `data/evidence`，导出在 `exports`，这些目录与数据库均不进入 Git。部署前备份在 `backups` 与 `db/backups`。
+
+## OneDrive统一工作目录
+
+本项目的工作目录、监控和补充数据均已切换到当前OneDrive文件夹。换设备的环境与数据库接续说明见 docs/RESUME_ON_ANOTHER_DEVICE.md。另一工作流仅负责挂牌价和成交价；本工作流继续采集租金、社区与房屋属性、地理信息、流动性、区域需求、住宅供应、规划公共服务及公开融资税费资料。

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-12T06:50:31+08:00",
+  "source_checks": 845,
+  "source_errors": [],
+  "district_rows": 1982,
+  "physical_rows": 29,
+  "invalid_build_year_blank_preserved": 4722,
+  "original_source_invalid_values_retained": 4722,
+  "duplicate_snapshot_groups": 25,
+  "strict_historical_excluded": 151,
+  "portable_check": "ok",
+  "portable_journal": "delete",
+  "gap_auto_closed": 0
+}

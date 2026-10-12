@@ -1,0 +1,14 @@
+{
+  "source_file": "data/monitor/synced_listing_nonprice_observations.csv",
+  "source_sha256": "9d0bc94b93e78ea022b99b75f9d37e0f9be024006f39316248886512c965c9e7",
+  "invalid_build_year_rows": 4722,
+  "values": {
+    "板楼": 3335,
+    "塔楼": 1029,
+    "板塔结合": 337,
+    "暂无数据": 21
+  },
+  "duplicate_variant_rows": 50,
+  "duplicate_key_groups": 25,
+  "action": "Retain original source files; blank only these four exact invalid build_year values in independent sync; preserve as reported and exclusion flag. Do not infer building age or physical identity."
+}

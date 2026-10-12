@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T17:12:23.101898+08:00",
+  "canonical_root": "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant",
+  "scope": "链家挂牌及成交价工程入口迁移",
+  "tests": {
+    "passed": 21,
+    "files": [
+      "tests/test_browser.py",
+      "tests/test_entrypoints.py",
+      "tests/test_mcp.py"
+    ]
+  },
+  "db_quick_check": "ok",
+  "configured_mcp_smoke": {
+    "tool_count": 8,
+    "query_listings_success": true,
+    "data_quality_success": true,
+    "sh_total_latest": 64
+  },
+  "one_drive_remote_sync_confirmed": false,
+  "legacy_collectors": "旧采集会话仍暂停，未关闭或自动恢复；后续采集在新目录运行",
+  "handover_doc": "docs/LIANJIA_WORKSPACE.md",
+  "research_doc": "docs/research/lianjia_listing_transaction_selection_2026-10-10.md"
+}

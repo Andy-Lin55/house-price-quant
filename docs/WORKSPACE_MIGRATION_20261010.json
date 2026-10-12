@@ -1,0 +1,330 @@
+{
+  "at": "2026-10-10T17:09:34.720659+08:00",
+  "source": "/Users/360qf/Downloads/house_price_quant",
+  "destination": "/Users/360qf/Library/CloudStorage/OneDrive-Personal/投资/量化宏观/house_price_quant",
+  "copied_count": 17,
+  "copied": [
+    {
+      "path": "README.md",
+      "action": "copied_verified",
+      "sha256": "ee93395c229f63e04c130b194d7f8e646b7afa4aa9814170ad7ef79760a6bd0c"
+    },
+    {
+      "path": "analysis/monitor_v1/README.md",
+      "action": "copied_verified",
+      "sha256": "ebf499262b95c4c46e1352fcc0d4a311189c964a3ee72055fe533f59a5eccc34"
+    },
+    {
+      "path": "analysis/monitor_v1/monitor.py",
+      "action": "copied_verified",
+      "sha256": "c901c725835796aa47b5f4291cc0881007a090befd22cd8c06a5fd5b589193aa"
+    },
+    {
+      "path": "analysis/monitor_v1/test_monitor.py",
+      "action": "copied_verified",
+      "sha256": "aed99db04abd9cafa7114a1bcc8b89ea820156a6a81c82fc45dafad4758cf86d"
+    },
+    {
+      "path": "docs/delivery_status.json",
+      "action": "copied_verified",
+      "sha256": "cd1e5497249e13abec78dd51bcbf07ca7b3a830e89ad243028e0d1eeb68076e3"
+    },
+    {
+      "path": "exports/developer_daily_e03797d4649f4543a699fdc0cdde88f1.csv",
+      "action": "copied_verified",
+      "sha256": "25ba47118d578d4634dbf2add6f04070b723e77405efd5243021a7df1b4f3ea4"
+    },
+    {
+      "path": "exports/developer_daily_e03797d4649f4543a699fdc0cdde88f1.quality.json",
+      "action": "copied_verified",
+      "sha256": "fae32fc41610fa44a257d1082536618e696a759f259a12922cd3c6323bffc16f"
+    },
+    {
+      "path": "exports/land_841c6823f1a14efdab286612ae83c955.csv",
+      "action": "copied_verified",
+      "sha256": "d5bc8db430a2cfb9a870dae22caddc96b1fab92d7e8dd22b61ff536b990812a6"
+    },
+    {
+      "path": "exports/land_841c6823f1a14efdab286612ae83c955.quality.json",
+      "action": "copied_verified",
+      "sha256": "1e2d9b20934d739402310f5fc5ba66924d3d6f94796be373aa45dbeb3e19a28b"
+    },
+    {
+      "path": "exports/listing_348783bab33941a7b2b5f1905a8ba673.csv",
+      "action": "copied_verified",
+      "sha256": "ed1befb0c3cecfd5ebb39aacf7673115951fbdd73dd4f30814b7ff69f63de375"
+    },
+    {
+      "path": "exports/listing_348783bab33941a7b2b5f1905a8ba673.quality.json",
+      "action": "copied_verified",
+      "sha256": "6bcd9792f390335ff57aacf424161039a8273eb1775c3b6c573963565426b5f5"
+    },
+    {
+      "path": "exports/macro_89b5fe25ec924feebf87189b5548d1c7.csv",
+      "action": "copied_verified",
+      "sha256": "64d55ce4eca2842632e3c76dd66750290e8164eeee4755e3943a22a949c5a2b4"
+    },
+    {
+      "path": "exports/macro_89b5fe25ec924feebf87189b5548d1c7.quality.json",
+      "action": "copied_verified",
+      "sha256": "aae0c4fb56c5662a60b4d9ef1d0afa99f82f89bcc10254825a78e98efc8dbeb6"
+    },
+    {
+      "path": "exports/price_index_70city_6e996fb6e8d14e82818d1ac8366a3953.csv",
+      "action": "copied_verified",
+      "sha256": "ef13f7d0eb23cdfe0a98f3632c8d13f512a77624cc3695994c032e799766744a"
+    },
+    {
+      "path": "exports/price_index_70city_6e996fb6e8d14e82818d1ac8366a3953.quality.json",
+      "action": "copied_verified",
+      "sha256": "a824b4647cf0e38f89435119197892746ac0ee36b27701f42dfaa6367cc63378"
+    },
+    {
+      "path": "exports/rent_621398a6fe0a4e64b51d4a559a1ee9b5.csv",
+      "action": "copied_verified",
+      "sha256": "365b27fc9b49c81fd832c82fd54c1fba08f2baaa7711bf8e260dfbc23f9239ce"
+    },
+    {
+      "path": "exports/rent_621398a6fe0a4e64b51d4a559a1ee9b5.quality.json",
+      "action": "copied_verified",
+      "sha256": "b9b863ddbbe3ccec2c2daa7d76432ab448900c1fa73984be8fb4006d682297d4"
+    }
+  ],
+  "preserved_conflicts": [
+    {
+      "path": ".gitignore",
+      "action": "preserved_newer_destination"
+    },
+    {
+      "path": "data/raw/sh/land_2026-10-10.csv",
+      "action": "preserved_newer_destination"
+    }
+  ],
+  "database_checks": [
+    {
+      "path": "db/house.db",
+      "logical_equal": true,
+      "old": {
+        "dataset_registry": {
+          "rows": 6,
+          "sha256": "66643e24b6629cfa444bf24bf2877252a0c3cd38453ae79756ad730ca07e36c2"
+        },
+        "developer_fina_vintage": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dim_community": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dim_developer": {
+          "rows": 102,
+          "sha256": "b83bb04d8c01250e3057e390443117df89b84bd3db23dd5f1903ffd1a4be4720"
+        },
+        "fact_developer_daily": {
+          "rows": 80813,
+          "sha256": "de660a9de5075884d91e6cdee6a6a8610004e1cbf3803cb1412b4890946cfe02"
+        },
+        "fact_developer_fina": {
+          "rows": 780,
+          "sha256": "7e968da93eeab372fc46b003d981a1b7791710ad52ec26c9c5e0ea37141e8681"
+        },
+        "fact_estate_index_daily": {
+          "rows": 5714,
+          "sha256": "0425bef19aad8a3b9c8c7a1c7fac84875969233baf2b076bb66627f4575d97ad"
+        },
+        "fact_land_auction": {
+          "rows": 3549,
+          "sha256": "52076ea29a3e191259aa8c54470076f90d378b3afabac34885e93028d8e5e4ab"
+        },
+        "fact_listing_snapshot": {
+          "rows": 30,
+          "sha256": "82f723c6f1fc3aa22dbe74366e5b4b7b6389bf1306fd54aa8a479af2d88b6504"
+        },
+        "fact_macro_panel": {
+          "rows": 690,
+          "sha256": "756b43629a85d5b55e6f19bdba6d16e527bdb7fd3578dacbab72d1f58d485e32"
+        },
+        "fact_rent_snapshot": {
+          "rows": 76,
+          "sha256": "ce1a9c7993c1357fa97e8db925a7c339063c4395101fd78854dabcc3208fb40c"
+        },
+        "ingestion_page": {
+          "rows": 7,
+          "sha256": "9e2efeedebe6e5e6c258316dc5ab9ec17326d8bd8efab02561ae277e98497f5e"
+        },
+        "ingestion_run": {
+          "rows": 6,
+          "sha256": "565383a575e1054b79177835c3655611b2a9825b5375601d432494f6394da1b9"
+        },
+        "meta_rent_slice_log": {
+          "rows": 17,
+          "sha256": "4972c86d9dd54a9e2c8aa7aab2e2f79498806a67328144102ddb0b5f166cdb8a"
+        },
+        "meta_snapshot_log": {
+          "rows": 1,
+          "sha256": "8e87e7eca5bf537265344b67da7b62336bb4c7432fed3febf5c511813ff3f344"
+        },
+        "observation": {
+          "rows": 226,
+          "sha256": "dd5f112a1b63a5744ac53dc5540774879ebf4c64ca95cc0aaeec1c6ce0c76568"
+        },
+        "quality_result": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "transaction_observation": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "new": {
+        "dataset_registry": {
+          "rows": 6,
+          "sha256": "66643e24b6629cfa444bf24bf2877252a0c3cd38453ae79756ad730ca07e36c2"
+        },
+        "developer_fina_vintage": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dim_community": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dim_developer": {
+          "rows": 102,
+          "sha256": "b83bb04d8c01250e3057e390443117df89b84bd3db23dd5f1903ffd1a4be4720"
+        },
+        "fact_developer_daily": {
+          "rows": 80813,
+          "sha256": "de660a9de5075884d91e6cdee6a6a8610004e1cbf3803cb1412b4890946cfe02"
+        },
+        "fact_developer_fina": {
+          "rows": 780,
+          "sha256": "7e968da93eeab372fc46b003d981a1b7791710ad52ec26c9c5e0ea37141e8681"
+        },
+        "fact_estate_index_daily": {
+          "rows": 5714,
+          "sha256": "0425bef19aad8a3b9c8c7a1c7fac84875969233baf2b076bb66627f4575d97ad"
+        },
+        "fact_land_auction": {
+          "rows": 3549,
+          "sha256": "52076ea29a3e191259aa8c54470076f90d378b3afabac34885e93028d8e5e4ab"
+        },
+        "fact_listing_snapshot": {
+          "rows": 30,
+          "sha256": "82f723c6f1fc3aa22dbe74366e5b4b7b6389bf1306fd54aa8a479af2d88b6504"
+        },
+        "fact_macro_panel": {
+          "rows": 690,
+          "sha256": "756b43629a85d5b55e6f19bdba6d16e527bdb7fd3578dacbab72d1f58d485e32"
+        },
+        "fact_rent_snapshot": {
+          "rows": 76,
+          "sha256": "ce1a9c7993c1357fa97e8db925a7c339063c4395101fd78854dabcc3208fb40c"
+        },
+        "ingestion_page": {
+          "rows": 7,
+          "sha256": "9e2efeedebe6e5e6c258316dc5ab9ec17326d8bd8efab02561ae277e98497f5e"
+        },
+        "ingestion_run": {
+          "rows": 6,
+          "sha256": "565383a575e1054b79177835c3655611b2a9825b5375601d432494f6394da1b9"
+        },
+        "meta_rent_slice_log": {
+          "rows": 17,
+          "sha256": "4972c86d9dd54a9e2c8aa7aab2e2f79498806a67328144102ddb0b5f166cdb8a"
+        },
+        "meta_snapshot_log": {
+          "rows": 1,
+          "sha256": "8e87e7eca5bf537265344b67da7b62336bb4c7432fed3febf5c511813ff3f344"
+        },
+        "observation": {
+          "rows": 226,
+          "sha256": "dd5f112a1b63a5744ac53dc5540774879ebf4c64ca95cc0aaeec1c6ce0c76568"
+        },
+        "quality_result": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "transaction_observation": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "path": "db/supplement_20261010.db",
+      "logical_equal": true,
+      "old": {
+        "city_annual": {
+          "rows": 151,
+          "sha256": "5bb7aff5ce79d9e25b2a71fe60efacb4230faef1b676718696c2310856c0e4de"
+        },
+        "data_gap_register": {
+          "rows": 13,
+          "sha256": "4e9e2e9208180b8bf7a9e3b20d62a414c883dd0755063720bca2f3f3514fbda4"
+        },
+        "district_fundamentals": {
+          "rows": 1002,
+          "sha256": "a232c708d27af066fd63fcab9a78427d493ede8db862e5ba092beb72bfe6f5b9"
+        },
+        "land_monthly": {
+          "rows": 168,
+          "sha256": "06ca0bcdd51ac890a2d1b6f439912644981f20f1b18e59f6321a2c82fb08be61"
+        },
+        "land_quality": {
+          "rows": 2456,
+          "sha256": "630c813bf9b9ae5c3e34680c56a957b6880e83ac69b0ea3a603d15eea932296c"
+        },
+        "macro_definition_flags": {
+          "rows": 345,
+          "sha256": "0cb5f009f90987ddacaa7d92093cecd59cc968b322379169fb0491edab831e08"
+        },
+        "planning_events": {
+          "rows": 206,
+          "sha256": "ac8c502c950d3fd76a5122f4f4c9aed6231fc1fee52cdc742cd4550c219051b8"
+        },
+        "price_index_70city": {
+          "rows": 2590,
+          "sha256": "9de7a975fe2dfd6fde114e30d040502280350c3303ef4f49a45dedce37a23509"
+        }
+      },
+      "new": {
+        "city_annual": {
+          "rows": 151,
+          "sha256": "5bb7aff5ce79d9e25b2a71fe60efacb4230faef1b676718696c2310856c0e4de"
+        },
+        "data_gap_register": {
+          "rows": 13,
+          "sha256": "4e9e2e9208180b8bf7a9e3b20d62a414c883dd0755063720bca2f3f3514fbda4"
+        },
+        "district_fundamentals": {
+          "rows": 1002,
+          "sha256": "a232c708d27af066fd63fcab9a78427d493ede8db862e5ba092beb72bfe6f5b9"
+        },
+        "land_monthly": {
+          "rows": 168,
+          "sha256": "06ca0bcdd51ac890a2d1b6f439912644981f20f1b18e59f6321a2c82fb08be61"
+        },
+        "land_quality": {
+          "rows": 2456,
+          "sha256": "630c813bf9b9ae5c3e34680c56a957b6880e83ac69b0ea3a603d15eea932296c"
+        },
+        "macro_definition_flags": {
+          "rows": 345,
+          "sha256": "0cb5f009f90987ddacaa7d92093cecd59cc968b322379169fb0491edab831e08"
+        },
+        "planning_events": {
+          "rows": 206,
+          "sha256": "ac8c502c950d3fd76a5122f4f4c9aed6231fc1fee52cdc742cd4550c219051b8"
+        },
+        "price_index_70city": {
+          "rows": 2590,
+          "sha256": "9de7a975fe2dfd6fde114e30d040502280350c3303ef4f49a45dedce37a23509"
+        }
+      }
+    }
+  ],
+  "note": "旧根保留；机器运行环境与登录资料不参与本次迁移；新目录已存在的更新文件保留；历史快照中的旧路径属于当时溯源记录。"
+}
