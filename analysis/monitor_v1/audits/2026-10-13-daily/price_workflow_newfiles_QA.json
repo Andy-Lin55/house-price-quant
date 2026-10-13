@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-13T09:20:13+08:00",
+  "checks": [
+    {
+      "source_file": "data/processed/fangdi/2026-10-12_deal.csv",
+      "sha256": "3e9ca0810439ed3a51f35a552a4bc28910104395623c12003fc4e329fcf9d665",
+      "rows": 45,
+      "columns": [
+        "deal_date",
+        "zone",
+        "deal_count",
+        "deal_area",
+        "deal_sum"
+      ],
+      "date_min": "2026-09-28",
+      "date_max": "2026-10-12",
+      "interpretation": "地区/环线汇总；缺逐房屋成交标签、面积、户型、小区和物理身份，不计入微观成交准入",
+      "exact_duplicate_rows": 0
+    },
+    {
+      "source_file": "data/processed/fangdi/2026-10-12_listing_rank.csv",
+      "sha256": "21824e30e1e457a92ebf5e7e5c3ea8cf7bdfd81cfaa5191613ebf900f9109cf7",
+      "rows": 5,
+      "columns": [
+        "region",
+        "listing_count"
+      ],
+      "date_min": "",
+      "date_max": "",
+      "interpretation": "地区/环线汇总；缺逐房屋成交标签、面积、户型、小区和物理身份，不计入微观成交准入",
+      "exact_duplicate_rows": 0
+    },
+    {
+      "source_file": "data/processed/fangdi/2026-10-12_sign.csv",
+      "sha256": "48fa90d8673ff9bed71ae33aa6f820c6d73c609337ea9ae73f7f82fe8912ee5b",
+      "rows": 45,
+      "columns": [
+        "deal_date",
+        "zone",
+        "sign_num",
+        "sign_area",
+        "sign_sum",
+        "avg_price"
+      ],
+      "date_min": "2026-09-28",
+      "date_max": "2026-10-12",
+      "interpretation": "地区/环线汇总；缺逐房屋成交标签、面积、户型、小区和物理身份，不计入微观成交准入",
+      "exact_duplicate_rows": 0
+    },
+    {
+      "source_file": "data/raw/sh/fangdi_2026-10-12.json",
+      "sha256": "b33a8a62613078c8d4c50a6c0728d9e43de09d405ef13f0e2d56246cf02c3ad7",
+      "validation": "JSON parses; not independent sample beyond processed mirror"
+    }
+  ],
+  "source_databases_modified": false
+}

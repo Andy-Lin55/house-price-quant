@@ -1,0 +1,13 @@
+{
+  "monitor_at": "2026-10-13T09:25:06+08:00",
+  "clean_at": "2026-10-13T09:25:13.071831+08:00",
+  "tables": 15,
+  "source_checks": 890,
+  "new_SHA_passed": 13,
+  "review_rows": 4848,
+  "total_rows": 38067,
+  "source_errors": [],
+  "source_and_output_hashes_match": true,
+  "portable_quick_check": "ok",
+  "recorded_prior_fetch_failures": 3
+}
