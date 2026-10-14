@@ -78,4 +78,8 @@ def collect(root=ROOT):
  result=dict(status='ok',rows=len(rows),platform_listing_ids=len(summary),source_files=len(source_manifest),historical_scope_communities=len(scope),fingerprint=fingerprint)
  write_json(state_path,result);write_json(out.parent/'VALIDATION.json',{**result,'no_price_columns':True,'unknown_sale_status':True,'historical_time_not_verified':True})
  return result
-if __name__=='__main__':print(json.dumps(collect(),ensure_ascii=False))
+if __name__=='__main__':
+ print(json.dumps(collect(),ensure_ascii=False))
+ from collect_retained_transaction_nonprice import collect as collect_workbook
+ result=collect_workbook()
+ print(json.dumps({k:result[k] for k in ['status','candidate_rows','candidate_name_count'] if k in result},ensure_ascii=False))

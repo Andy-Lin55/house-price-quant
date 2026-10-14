@@ -1,0 +1,32 @@
+{
+  "source_file": "data/raw/paid/community_listing_2007_2023_national.csv",
+  "bytes": 445815061,
+  "headers": [
+    "",
+    "城市",
+    "行政区划代码",
+    "所属省份",
+    "所属地域",
+    "区域",
+    "商圈",
+    "小区",
+    "挂牌年份",
+    "挂牌月份",
+    "单价平均价格",
+    "单价中位数价格",
+    "单价最低价格",
+    "单价最高价格",
+    "总价平均价格",
+    "总价中位数价格",
+    "总价最低价格",
+    "总价最高价格",
+    ""
+  ],
+  "blank_header_columns_1based": [
+    1,
+    19
+  ],
+  "status": "monitor_deferred_duplicate_blank_headers",
+  "source_modified": false,
+  "no_columns_dropped_or_inferred": true
+}
