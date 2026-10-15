@@ -1,0 +1,20 @@
+{
+  "monitor_at": "2026-10-15T09:09:36+08:00",
+  "clean_at": "2026-10-15T09:09:51.448556+08:00",
+  "tables": 15,
+  "source_and_output_SHA_match": true,
+  "source_checks": 916,
+  "output_rows": 42213,
+  "review_rows": 8960,
+  "new_rent_exposure_rows": 17,
+  "counter_changed": 11,
+  "new_credible_coordinates": 0,
+  "model_admission_not_promoted": true,
+  "remaining_preexisting_read_errors": [
+    {
+      "path": "data/raw/paid/community_listing_2007_2023_national.csv",
+      "error": "Duplicate CSV headers"
+    }
+  ],
+  "portable_quick_check": "ok"
+}
