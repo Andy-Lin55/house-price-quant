@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-19T09:06:33+08:00",
+  "scope": "gap evidence only; raw national rows and profile retained",
+  "national_rows": 2375958,
+  "source_sha256": "84499cd774feaf1b486fa8e8d871f3cb0757d0bf5621f7911575f56a2a3567d1",
+  "regression_tests": 27,
+  "reproduced_failure": "bj;更多数据，尽在“马克数据网” != bj",
+  "changes": {
+    "physical": {
+      "before": {
+        "priority": "P1",
+        "data": "小区和房屋质量",
+        "domain": "physical",
+        "current_status": "已有候选数据，仍需业务核验与覆盖检验",
+        "evidence_sources": 102,
+        "evidence_cities": "bj;sh;三亚;上海;上饶;东莞;中山;临沂;丹东;乌鲁木齐;九江;佛山;保定;兰州;凉山;凉山彝族自治州;包头;北京;北海;南京;南充;南宁;南昌;南通;厦门;台州;合肥;吉安;吉林;呼和浩特;咸阳;哈尔滨;唐山;嘉兴;大连;天水;天津;太原;威海;宁波;安庆;宜宾;宝鸡;岳阳;常州;常德;平顶山;广元;广州;廊坊;开封;张家口;徐州;德阳;惠州;成都;承德;攀枝花;新乡;无锡;昆明;晋中;更多数据，尽在“马克数据网”;杭州;柳州;株洲;桂林;武汉;汉中;江门;沈阳;泉州;泰安;洛阳;济南;济宁;海口;淄博;淮安;深圳;清远;温州;湖州;湛江;漳州;潍坊;濮阳;烟台;珠海;盐城;眉山;石家庄;福州;绍兴;绵阳;芜湖;苏州;衡阳;衢州;襄阳;西安;许昌;贵阳;赣州;赤峰;达州;运城;通辽;遂宁;邯郸;郑州;鄂州;重庆;金华;银川;镇江;长春;长沙;阜阳;防城港;雅安;青岛;马鞍山;驻马店;黄石",
+        "minimum_field_checks": {
+          "identified_geo": 0,
+          "transaction_minimum_fields": 0,
+          "verified_release": 0,
+          "basic_physical_fields": 1873851,
+          "whole_rent_minimum_fields": 0
+        },
+        "changed_sources": 0,
+        "next_required": "跨来源基础属性非空记录 1873851（含重复导出，非独立住房数）；商业资料仍需现场核验，缺电梯×楼层等不能完成质量控制",
+        "owner": "本工作流：采集、整理与核验",
+        "original_owner": "链家详情与尽调",
+        "original_status": "缺失",
+        "auto_closed": false
+      },
+      "after": {
+        "priority": "P1",
+        "data": "小区和房屋质量",
+        "domain": "physical",
+        "current_status": "已有候选数据，仍需业务核验与覆盖检验",
+        "evidence_sources": 101,
+        "evidence_cities": "bj;sh",
+        "minimum_field_checks": {
+          "identified_geo": 0,
+          "transaction_minimum_fields": 0,
+          "verified_release": 0,
+          "basic_physical_fields": 1873851,
+          "whole_rent_minimum_fields": 0
+        },
+        "changed_sources": 0,
+        "next_required": "跨来源基础属性非空记录 1873851（含重复导出，非独立住房数）；商业资料仍需现场核验，缺电梯×楼层等不能完成质量控制",
+        "owner": "本工作流：采集、整理与核验",
+        "original_owner": "链家详情与尽调",
+        "original_status": "缺失",
+        "auto_closed": false
+      }
+    },
+    "liquidity": {
+      "before": {
+        "priority": "P1",
+        "data": "流动性历史",
+        "domain": "liquidity",
+        "current_status": "已有候选数据，仍需业务核验与覆盖检验",
+        "evidence_sources": 84,
+        "evidence_cities": "bj;sh;三亚;上海;上饶;东莞;中山;临沂;丹东;乌鲁木齐;九江;佛山;保定;兰州;凉山;凉山彝族自治州;包头;北京;北海;南京;南充;南宁;南昌;南通;厦门;台州;合肥;吉安;吉林;呼和浩特;咸阳;哈尔滨;唐山;嘉兴;大连;天水;天津;太原;威海;宁波;安庆;宜宾;宝鸡;岳阳;常州;常德;平顶山;广元;广州;廊坊;开封;张家口;徐州;德阳;惠州;成都;承德;攀枝花;新乡;无锡;昆明;晋中;更多数据，尽在“马克数据网”;杭州;柳州;株洲;桂林;武汉;汉中;江门;沈阳;泉州;泰安;洛阳;济南;济宁;海口;淄博;淮安;深圳;清远;温州;湖州;湛江;漳州;潍坊;濮阳;烟台;珠海;盐城;眉山;石家庄;福州;绍兴;绵阳;芜湖;苏州;衡阳;衢州;襄阳;西安;许昌;贵阳;赣州;赤峰;达州;运城;通辽;遂宁;邯郸;郑州;鄂州;重庆;金华;银川;镇江;长春;长沙;阜阳;防城港;雅安;青岛;马鞍山;驻马店;黄石",
+        "minimum_field_checks": {
+          "identified_geo": 0,
+          "transaction_minimum_fields": 0,
+          "verified_release": 0,
+          "basic_physical_fields": 1855482,
+          "whole_rent_minimum_fields": 0
+        },
+        "changed_sources": 0,
+        "next_required": "历史挂牌仅支持挂牌观察；下架/重复挂牌不能当成交；租赁曝光不能当买卖流动性，仍需失败/成交区分",
+        "owner": "本工作流：采集、整理与核验",
+        "original_owner": "链家工作流",
+        "original_status": "缺失",
+        "auto_closed": false
+      },
+      "after": {
+        "priority": "P1",
+        "data": "流动性历史",
+        "domain": "liquidity",
+        "current_status": "已有候选数据，仍需业务核验与覆盖检验",
+        "evidence_sources": 83,
+        "evidence_cities": "bj;sh",
+        "minimum_field_checks": {
+          "identified_geo": 0,
+          "transaction_minimum_fields": 0,
+          "verified_release": 0,
+          "basic_physical_fields": 1855482,
+          "whole_rent_minimum_fields": 0
+        },
+        "changed_sources": 0,
+        "next_required": "历史挂牌仅支持挂牌观察；下架/重复挂牌不能当成交；租赁曝光不能当买卖流动性，仍需失败/成交区分",
+        "owner": "本工作流：采集、整理与核验",
+        "original_owner": "链家工作流",
+        "original_status": "缺失",
+        "auto_closed": false
+      }
+    }
+  }
+}

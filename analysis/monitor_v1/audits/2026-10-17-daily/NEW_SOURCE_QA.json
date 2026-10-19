@@ -1,0 +1,89 @@
+{
+  "source_checks": [
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/README.md",
+      "sha256": "c627cf618e029790fd94098f0be2d519cd11492006daeebc08103a7994b0031d",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/VALIDATION.json",
+      "sha256": "e43820fd1fe2164cb72b4025be17e49de5fb278179e84448b1a57d7973d39c8f",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/clean/community_attributes.csv",
+      "sha256": "6c848029c296bf39866c0f7d7bba7aff4ebebf68220dbf70b64efe02782206d3",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/evidence/dedup_and_conflict.json",
+      "sha256": "0a7ff3c3530987686bf38461c316777d2d620355612ae9ef0b4ed37906b631f6",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/evidence/fetch.json",
+      "sha256": "b8d06d60fd3786d5bda06c0e6c918ce5474ccdc7711768c35ba0c99ca00a2ee2",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/evidence/page35.png",
+      "sha256": "4cd031176b437c26b98cf8301bcc6d42dd2e45748d4b006ce9dde26165253695",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/evidence/pdf_text.txt",
+      "sha256": "b7545d3996e1156a5659cae01359784809043aa753e9fd1bb5849a0201e3752e",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/community/2026-10-17-daily/raw/shcn_eia_20250515.pdf",
+      "sha256": "d04b57049c457a18f637b8ad92c059acb06f9b0daf5d692c857425c7939ba4f1",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/README.md",
+      "sha256": "d20881c592815ff2bc5ee3d31a05151f38706b86b3e4ca303c5e4ef1e5ff6297",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/VALIDATION.json",
+      "sha256": "8a8539e2b6a0222fece927661feada267dcd091e2bcf36fd399d79118718ea15",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/clean/rent_exposure_observations.csv",
+      "sha256": "89dc13fc9492475a75a68d05c8084b78aaad964cadf0504cff38d45bd5e7238f",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/clean/rent_observations.csv",
+      "sha256": "60c750d0a915fab2979d3ff4d792bb3cbbb7364dd6915cc1ba6845005fdefa81",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/evidence/card_comparison.json",
+      "sha256": "cb8e8115635a7dfc5736ee8c65035da8f633869839ca5fc316aa2d88b7143d54",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/evidence/parsed_current.json",
+      "sha256": "e43d3bc18b8b9be5425b170d43252b9737cb3961f22f738ab26c34d68f228358",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/evidence/retrieval.json",
+      "sha256": "ccbbb66c096b73e5f7883946ff79401bf5e5a6844fa5a851c934c268c495623a",
+      "passed": true
+    },
+    {
+      "local_file": "data/supplement/rolling/rent/2026-10-17-daily/raw/5i5j_xinjing7_list.html",
+      "sha256": "7bc39da34d43c16aaaace71adf97908575215ee94f1ae1a2f14374588efce030",
+      "passed": true
+    }
+  ],
+  "rent_cards_checked": 17,
+  "new_rent_price_and_properties_checked": true,
+  "official_pdf_whole_page_visual_verified": 35,
+  "no_coordinate_distance_or_mean_derived": true,
+  "model_admission_promoted": false
+}

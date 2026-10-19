@@ -1,0 +1,32 @@
+{
+  "district_demand": {
+    "rows": 10,
+    "SHA_passed": 6,
+    "quotes_verified": true,
+    "new_keys_verified": true
+  },
+  "supply": {
+    "rows": 7,
+    "SHA_passed": 6,
+    "quotes_verified": true,
+    "new_keys_verified": true,
+    "area_ratio_months": 25.30316014997322
+  },
+  "candidate_attributes": {
+    "rows": 4112,
+    "house_uses": {
+      "普通住宅": 4088,
+      "别墅": 1,
+      "车库": 21,
+      "商业办公类": 2
+    },
+    "missing_elevator": 33,
+    "missing_build_year": 55,
+    "exact_floor_not_inferred": true,
+    "tenure_missing": 3351,
+    "source_clean_file": "data/cleaned/daily/synced_listing_nonprice_observations.csv",
+    "source_clean_sha256": "c1127a4fef8f1f232f4b34b7421c00635a2d28b18566a48a80aae75f212bcf1e",
+    "purpose": "分产品、缺失复核清单；非模型准入或真实住房数",
+    "model_admission_promoted": false
+  }
+}

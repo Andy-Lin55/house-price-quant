@@ -1,0 +1,89 @@
+{
+  "source_file": "data/raw/paid/community_listing_2007_2023_national.csv",
+  "source_sha256": "84499cd774feaf1b486fa8e8d871f3cb0757d0bf5621f7911575f56a2a3567d1",
+  "source_stamp": [
+    445815061,
+    1791858206117438635
+  ],
+  "rows": 2375958,
+  "columns": [
+    "__unlabeled_csv_column_0001",
+    "城市",
+    "行政区划代码",
+    "所属省份",
+    "所属地域",
+    "区域",
+    "商圈",
+    "小区",
+    "挂牌年份",
+    "挂牌月份",
+    "单价平均价格",
+    "单价中位数价格",
+    "单价最低价格",
+    "单价最高价格",
+    "总价平均价格",
+    "总价中位数价格",
+    "总价最低价格",
+    "总价最高价格",
+    "__unlabeled_csv_column_0019"
+  ],
+  "nonnull_unlabeled_columns": {
+    "__unlabeled_csv_column_0001": 2375958,
+    "__unlabeled_csv_column_0019": 1
+  },
+  "header_mapping": {
+    "original": [
+      "",
+      "城市",
+      "行政区划代码",
+      "所属省份",
+      "所属地域",
+      "区域",
+      "商圈",
+      "小区",
+      "挂牌年份",
+      "挂牌月份",
+      "单价平均价格",
+      "单价中位数价格",
+      "单价最低价格",
+      "单价最高价格",
+      "总价平均价格",
+      "总价中位数价格",
+      "总价最低价格",
+      "总价最高价格",
+      ""
+    ],
+    "normalized": [
+      "__unlabeled_csv_column_0001",
+      "城市",
+      "行政区划代码",
+      "所属省份",
+      "所属地域",
+      "区域",
+      "商圈",
+      "小区",
+      "挂牌年份",
+      "挂牌月份",
+      "单价平均价格",
+      "单价中位数价格",
+      "单价最低价格",
+      "单价最高价格",
+      "总价平均价格",
+      "总价中位数价格",
+      "总价最低价格",
+      "总价最高价格",
+      "__unlabeled_csv_column_0019"
+    ],
+    "renamed_positions_1based": [
+      1,
+      19
+    ],
+    "method": "positional_aliases_only_no_semantic_inference",
+    "all_columns_preserved": true
+  },
+  "source_unmodified_by_adapter": true,
+  "no_model_minimum_fields_inferred": true,
+  "row_identity_definition": "source CSV rows, not verified independent homes or historical observations",
+  "tests_passed": 26,
+  "test_command": "python3 -m unittest discover -s analysis/monitor_v1 -p 'test*.py'"
+}

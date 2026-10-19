@@ -1,0 +1,18 @@
+{
+  "monitor_at": "2026-10-18T09:08:35+08:00",
+  "clean_at": "2026-10-18T09:09:17.344688+08:00",
+  "tables": 15,
+  "source_and_output_SHA_match": true,
+  "source_checks": 955,
+  "output_rows": 42258,
+  "review_rows": 8977,
+  "new_excerpt_rent_candidates": 9,
+  "new_income_rows": 0,
+  "national_csv_readable_rows": 2375958,
+  "original_source_SHA_matches": true,
+  "reading_adapter_tests_passed": 26,
+  "unlabeled_columns_preserved": 2,
+  "no_automatic_gap_closure_or_model_admission": true,
+  "read_errors": [],
+  "portable_quick_check": "ok"
+}

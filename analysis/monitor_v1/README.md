@@ -105,3 +105,9 @@ LATEST.md 自动保留最近四项主题尝试的时间、范围与限制；无�
 
 ## 已存上海成交工作簿非价格提取（2026-10-14）
 collect_nonprice.py 同时调用 collect_retained_transaction_nonprice.py，按来源内容SHA和上海候选名称范围去重触发。只读 data/raw/paid/sh_transaction_2011_2022_lianjia.xlsx，原始全表扫描后仅输出候选名称关联的非价格字段至 rolling/liquidity/retained_transaction_nonprice；保留原列报告值、源行号和SHA。名称匹配不证明小区身份，local Workbook SHA不证明原网页或成交真实性。当前本地观察时刻不作历史挂牌时点，原报告成交日期、周期和带看保持未核验；不输出价格，不提升历史、身份、空间或成交标签准入。
+
+## 全国挂牌CSV空列名读取适配（2026-10-18）
+仅对 data/raw/paid/community_listing_2007_2023_national.csv 使用逐行统计适配：空列名按原始列位置赋 __unlabeled_csv_column_NNNN 名称，原列名与映射保留在profile.header_mapping，所有数据列保留。原件及其SHA不变，不推断空列含义、不补值、不去重、不提升历史或实体准入；命名字段重名、短行或多列仍报错。profile_rows支持单次迭代器，以免大文件整表进入内存。26项监控测试（含原值保留、迭代器等价和坏CSV拒绝）通过；真实源验收见analysis/monitor_v1/audits/2026-10-18-daily。
+
+## 全国社区月度汇总的缺口证据边界（2026-10-19）
+原始全国community_listing_2007_2023_national.csv仍完整保留在数据盘点中，但不参与房屋属性、挂牌路径或历史准入等缺口覆盖统计。该边界在gap_report读取缓存profile时应用，避免文件名listing导致社区月度汇总和广告页脚被误计为逐套住房或城市覆盖。原文件、所有字段和行、SHA及profile不删除或改写；需要京沪社区月度价格研究时另行明确口径，不因此提升任何模型准入。

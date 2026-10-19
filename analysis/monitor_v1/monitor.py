@@ -103,7 +103,9 @@ def profile_rows(name, cols, rows):
  filled=collections.Counter(); cities=collections.Counter(); metrics=collections.Counter()
  ranges={}; digest=hashlib.sha256(); joint=collections.Counter(); domains={}
  for concept,aliases in ALIASES.items(): domains[concept]=set(cols)&aliases
+ row_count=0
  for row in rows:
+  row_count+=1
   digest.update(canonical(row).encode()); digest.update(b'\n')
   for col in cols:
    v=row.get(col)
@@ -121,13 +123,50 @@ def profile_rows(name, cols, rows):
   if str(row.get('historical_release_verified','')).lower() in {'1','true'} and has['published_at'] and has['available_at']: joint['verified_release']+=1
   if has['area'] and has['bedrooms'] and has['build_year'] and has['floor']: joint['basic_physical_fields']+=1
   if has['rent'] and has['community'] and has['area'] and has['bedrooms'] and str(row.get('rent_type','')) in {'整租','whole','whole_unit'}: joint['whole_rent_minimum_fields']+=1
- return dict(dataset=name,kind=kind_for(name,cols),rows=len(rows),columns=cols,
-  nonnull=dict(filled),null_rate={c:round(1-filled[c]/len(rows),4) if rows else None for c in cols},
+ return dict(dataset=name,kind=kind_for(name,cols),rows=row_count,columns=cols,
+  nonnull=dict(filled),null_rate={c:round(1-filled[c]/row_count,4) if row_count else None for c in cols},
   cities=dict(cities),metrics=dict(metrics),date_ranges=ranges,joint=dict(joint),
   content_hash=digest.hexdigest(),status='ok')
 
+def inspect_positional_csv(path,root):
+ """Narrow adapter for the retained national CSV; names are positions, never inferred meanings."""
+ rel=relative(path,root); before=stamp(path)
+ encoding='utf-8-sig'
+ try:
+  with path.open(encoding=encoding,newline='') as f: next(csv.reader(f))
+ except UnicodeDecodeError: encoding='gb18030'
+ with path.open(encoding=encoding,newline='') as f:
+  reader=csv.reader(f)
+  try: original=next(reader)
+  except StopIteration: raise ValueError('CSV has no header')
+  named=[c for c in original if c!='']
+  if len(named)!=len(set(named)): raise ValueError('Duplicate CSV headers')
+  used=set(named); cols=[]
+  for i,c in enumerate(original,1):
+   alias=c
+   if c=='':
+    alias='__unlabeled_csv_column_'+str(i).zfill(4)
+    while alias in used: alias+='_' 
+   cols.append(alias); used.add(alias)
+  def records():
+   for line,row in enumerate(reader,2):
+    if not row: continue
+    if len(row)!=len(cols): raise ValueError('Malformed CSV: column width at input row '+str(line))
+    yield dict(zip(cols,row))
+  profile=profile_rows(rel,cols,records())
+ profile['path']=rel
+ profile['header_mapping']={'original':original,'normalized':cols,'renamed_positions_1based':[i+1 for i,c in enumerate(original) if c==''],'method':'positional_aliases_only_no_semantic_inference','all_columns_preserved':True}
+ profile['row_identity_definition']='source CSV rows, not verified independent homes or historical observations'
+ h=hashlib.sha256()
+ with path.open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+ if before!=stamp(path): raise RuntimeError('Source changed during read; deferred to next run')
+ return dict(path=rel,stamp=before,sha256=h.hexdigest(),content_hash=h.hexdigest(),profiles=[profile],status='ok')
+
 def inspect_file(path,root):
  rel=relative(path,root); before=stamp(path)
+ if rel=='data/raw/paid/community_listing_2007_2023_national.csv':
+  return inspect_positional_csv(path,root)
  if path.suffix in {'.db','.sqlite','.sqlite3'}:
   conn=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=5)
   try:
@@ -347,8 +386,12 @@ def gap_report(root,profiles,events):
  paths=[p for p in (root/'data/supplement').rglob('model_data_gap_register.csv') if 'monitor' not in p.parts]
  if not paths: raise FileNotFoundError('Original model gap register missing')
  with sorted(paths)[0].open(encoding='utf-8-sig') as f: baseline=list(csv.DictReader(f))
+ # Retained national community-month aggregates are inventoried, but cannot
+ # establish dwelling attributes, listing paths, or point-in-time admission.
+ # Filter at this consumer boundary so cached profiles cannot bypass the rule.
+ coverage_profiles=[p for p in profiles if p.get('path')!='data/raw/paid/community_listing_2007_2023_national.csv']
  groups=collections.defaultdict(list)
- for p in profiles:
+ for p in coverage_profiles:
   if p['status']=='ok' and p['rows']>0: groups[p['kind']].append(p)
  domains={'真实成交标签':'transaction','房屋与小区统一标识':'community','历史时点可见性':'vintage',
  '家庭配置与约束':'family','可比整租和净租金':'rent','区域人口收入就业':'district_demand',
@@ -358,7 +401,7 @@ def gap_report(root,profiles,events):
  evidence={'transaction':groups['transaction'],'community':groups['community'],
  'rent':groups['rent'],'district_demand':groups['district_demand'],'supply':groups['land']+groups['supply'],
  'planning':groups['planning']+groups['planned_station'],'physical':groups['physical']+groups['listing']+groups['community']+groups['liquidity'],'liquidity':groups['listing']+groups['liquidity'],
- 'vintage':[p for p in profiles if p.get('joint',{}).get('asof_fields',0)],'financing':groups['financing'],'services':groups['services'],'developer_vintage':groups['developer_vintage']}
+ 'vintage':[p for p in coverage_profiles if p.get('joint',{}).get('asof_fields',0)],'financing':groups['financing'],'services':groups['services'],'developer_vintage':groups['developer_vintage']}
  relevant={domain:sum(p['rows'] for p in ps) for domain,ps in evidence.items()}
  statuses=[]; tasks=[]; attempts=load(root/'data/monitor/attempts.json',{})
  changed={e['path'] for e in events if e['event'] in {'new','changed'}}
@@ -492,6 +535,8 @@ def run(root,workers=4):
    f"\n同步房屋属性来源版本 {sync['physical_attribute_rows']} 条、公共服务来源条目 {sync['services_rule_rows']} 条，其中年度地段地址 {sync['services_rows_by_type'].get('school_boundary',0)} 条、学位占用学校/校区名单 {sync['services_rows_by_type'].get('school_occupancy',0)} 条、招生政策规则 {sync['services_rows_by_type'].get('school_admission_policy',0)} 条。年度地址条目不是独立住房数；商业资料不等于现场核验，招生规则需逐门牌和年度匹配。",
    f"\n生成 {candidates.get('candidate_communities',0)} 个小区候选条目；名称不等于核验后的社区ID。",
    '\n| 优先级 | 数据 | 当前证据 | 下一步 |','|---|---|---|---|']
+  if 'data/raw/paid/community_listing_2007_2023_national.csv' in current:
+   lines.insert(3,'\n口径验收：全国社区月度挂牌汇总保留在文件盘点中，已排除出住房属性、流动性及历史准入缺口证据；其城市文本含广告页脚，不能作为京沪逐套住房覆盖。')
   # Keep evidence scope visible after an unchanged heartbeat refresh.
   recent_attempts=load(out/'attempts.json',{})
   domain_names={g['domain']:g['data'] for g in gaps}

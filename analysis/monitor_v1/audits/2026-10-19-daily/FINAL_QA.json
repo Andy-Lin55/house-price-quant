@@ -1,0 +1,173 @@
+{
+  "at": "2026-10-19T09:08:44.881584+08:00",
+  "monitor_at": "2026-10-19T09:08:15+08:00",
+  "clean_at": "2026-10-19T09:08:24.307666+08:00",
+  "status": "ok",
+  "table_count": 15,
+  "output_rows": 42261,
+  "review_rows": 8977,
+  "new_excerpt_rows": 3,
+  "new_physical_versions": 1,
+  "new_planning_events": 2,
+  "source_and_output_sha_checks": [
+    {
+      "path": "data/monitor/synced_audited_city_annual.csv",
+      "sha256": "98a425d3db38963b16a2de16408bf1ecc73a620467bfbc070f5b1da8348b96c0",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_audited_city_annual.csv",
+      "sha256": "004adf838ed6bd29c38b217dba2e7d2d6b2b44c6bf669bbe2fdfc5720ccd09d5",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_community_attributes.csv",
+      "sha256": "1f9f67aff63f5f5c00293493fdaf0d3301ba94fae63187ed3d85cfe5e36c82a0",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_community_attributes.csv",
+      "sha256": "2cf93db504ca4519a549afc15dfcc31e4a340b75d48f858b3417a7dd0dcefa48",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_community_liquidity_observations.csv",
+      "sha256": "f5e6babb78718bb793a6a02638ee5a5415767ce51d07c32884166ea6ec1df055",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_community_liquidity_observations.csv",
+      "sha256": "fce697d44b9936efb987d99b5f67970768aff1a4e128f9c043a402b04244a9a0",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_developer_financial_versions.csv",
+      "sha256": "5cb0751c23945551b9993ae533839f7509fb223ec18b1160fc18f77414fe7508",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_developer_financial_versions.csv",
+      "sha256": "5fc8a0940eb8dbe8155bff741c4d6dd873d86491634cae600c7addb7415100b1",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_district_fundamentals.csv",
+      "sha256": "1578bb4229fc2a621dfd8759e292546c4d8ad30b5eff2a598cc3496f60e1fc60",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_district_fundamentals.csv",
+      "sha256": "460b1d6469c3169136d722df880958d65c0944276bd5d0df66ccc3964a6d6ecd",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_financing_policies.csv",
+      "sha256": "cae21f34b83901c3d6def8ce888e883e25ad4d11cdf02c46c992661fed66f082",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_financing_policies.csv",
+      "sha256": "4857f8aa6e1a9cded4ebd32532152cda5f8f83e32083fe8c6d925e0707bb9359",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_historical_releases.csv",
+      "sha256": "ce5819089a659580506d25fd9a4e411e01febd340baf1a0ba10c7e0ff1ee829a",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_historical_releases.csv",
+      "sha256": "424bbdf504c8cfd660de52118af06a58b477f449bec3da16908f484dafd6605b",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_listing_nonprice_observations.csv",
+      "sha256": "f2c67d368d3f3d04a598936f90bff0df5339eed5a28ded38984d86be831d1826",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_listing_nonprice_observations.csv",
+      "sha256": "c1127a4fef8f1f232f4b34b7421c00635a2d28b18566a48a80aae75f212bcf1e",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_physical_attributes.csv",
+      "sha256": "0926d8548e68c1eb23558645831f68f7ebbbeb206709c8c32a67c9116b978372",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_physical_attributes.csv",
+      "sha256": "38f7a35b4fd08df7bba35efb07db474b684b47e9e2e24693b780613a3cbd45a7",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_planning_events.csv",
+      "sha256": "9c91dc9abc99764404388d5c2a7a89c658c667c3e7bedff91c1c7ba447c76ab8",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_planning_events.csv",
+      "sha256": "9d60cfdd09ebddba8c2db957a461667c0794c5df486b27a0b3f28cd0b99a260f",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_presale_permits.csv",
+      "sha256": "b93c58228a858ee270a64a0f2a5624753552ad506efcbdc4b4e573ca73e7a1a1",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_presale_permits.csv",
+      "sha256": "a7566582195e2ce24b8e537291eeaf96aa16c74016394cb724af196e0b4cbf67",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_rent_observations.csv",
+      "sha256": "9196ff17950b2fc5ede703299bb07bcffb9b086c6ac4bcacb7a666f790a20193",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_rent_observations.csv",
+      "sha256": "c8738f8df89d53856c2f449775e7e2d931b9268fdd1e7c27354eda283f892da8",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_rental_exposure_observations.csv",
+      "sha256": "fa73f81df019817e38b337ec8aed211a2c76fcd564729f62a4aaa0c7a1ef18c8",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_rental_exposure_observations.csv",
+      "sha256": "a473973555f67f25947d46d0253cedcf08206c098be1832edda3182543344bc9",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_services_rules.csv",
+      "sha256": "d4d08755ec3eed8bf1610e042d4546dccc679f7fd3fd46243afc68fbb475f7c3",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_services_rules.csv",
+      "sha256": "728458026b34f52f95b757c759cf4282b9346111754dc30edc28e060397ef0fe",
+      "passed": true
+    },
+    {
+      "path": "data/monitor/synced_transit_planned_stations.csv",
+      "sha256": "a63ddda9e3063eb31d81e3466ba6866ff05fdabce4299a074c364b22433b1ba5",
+      "passed": true
+    },
+    {
+      "path": "data/cleaned/daily/synced_transit_planned_stations.csv",
+      "sha256": "31ca45bde834e453c0b7f8e39df561c90601ee57a8574e7adaa562af80e90be0",
+      "passed": true
+    }
+  ],
+  "manifest_checks": 967,
+  "failed_manifest_checks": 0,
+  "portable_quick_check": "ok",
+  "portable_journal_mode": "delete",
+  "regression_tests_passed": 27,
+  "national_source_preserved_in_inventory": true,
+  "national_aggregate_excluded_from_gap_evidence": true,
+  "gap_auto_closed": false,
+  "limitation": "Review rows are cleaner flags, not an exhaustive count of all business evidence missing. New 3 excerpt rows remain original/version/spatial/identity unverified; row counts are not independent dwellings or model eligibility."
+}

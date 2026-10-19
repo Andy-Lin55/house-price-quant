@@ -14,6 +14,25 @@ class MonitorTests(unittest.TestCase):
   self.db=self.root/'db/house.db'
   c=sqlite3.connect(self.db); c.execute('CREATE TABLE transaction_observation (city TEXT, community_id TEXT, transaction_date TEXT, price REAL, source_url TEXT)'); c.commit(); c.close()
  def tearDown(self): self.temp.cleanup()
+ def test_national_aggregate_is_inventoried_but_not_household_gap_evidence(self):
+  national=self.root/'data/raw/paid/community_listing_2007_2023_national.csv'
+  national.parent.mkdir(parents=True)
+  m.write_csv(national,[{'city':'更多数据，尽在“马克数据网”','area':'80','bedrooms':'2','build_year':'2001','floor':'3','period':'2020','available_at':'2026','vintage':'v','source':'export'}])
+  listing=self.root/'data/raw/bj/listing.csv'
+  m.write_csv(listing,[dict(city='bj',area='80',bedrooms='2',build_year='2001',floor='3',source_listing_id='a')])
+  raw=national.read_bytes()
+  m.run(self.root)
+  result=m.load(self.root/'data/monitor/latest.json',{})
+  for domain in ['physical','liquidity']:
+   gap=next(g for g in result['gaps'] if g['domain']==domain)
+   self.assertEqual(gap['evidence_cities'],'bj')
+   self.assertEqual(gap['evidence_sources'],1)
+   self.assertEqual(gap['minimum_field_checks']['basic_physical_fields'],1)
+  vintage=next(g for g in result['gaps'] if g['domain']=='vintage')
+  self.assertEqual(vintage['evidence_sources'],0)
+  inventory=m.load(self.root/'data/monitor/state.json',{})['files']
+  self.assertEqual(inventory['data/raw/paid/community_listing_2007_2023_national.csv']['profiles'][0]['rows'],1)
+  self.assertEqual(national.read_bytes(),raw)
  def test_baseline_no_change_and_sources_untouched(self):
   p=self.root/'data/raw/bj/listing.csv'; m.write_csv(p,[dict(city='bj',hhid='1',community='A',area='100',total_price='300')])
   before=(p.read_bytes(),self.db.read_bytes(),p.stat().st_mtime_ns)

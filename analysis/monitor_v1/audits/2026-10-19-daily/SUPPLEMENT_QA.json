@@ -1,0 +1,74 @@
+{
+  "at": "2026-10-19T09:07:23.142400+08:00",
+  "checks": [
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/README.md",
+      "sha256": "deaa0cc6e1b38e1ebf8a683732dbe6cb3c9c81f3d8b58ce215b95b098a2c7e36",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/VALIDATION.json",
+      "sha256": "39809af6d5092a11477958c4e7ee7b5c40d3285066fb030afec5d5d62300c86c",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/clean/physical_attributes.csv",
+      "sha256": "7cc50e8ae1f0685bfcf65c5b391d0b487df8abb446250e72a625ff29ab0aa639",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/evidence/search_and_dedup_receipt.json",
+      "sha256": "209d9449ab0554ad2089b037929a48d8131c020f9e86925a87f6bd1b51fd74ae",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/evidence/selected_official_credit_excerpt.json",
+      "sha256": "b2290df144ac9701bb410da2f50fe0fd0760c7074fb18ef03895cc03d668c5d4",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/physical/2026-10-19-daily/raw/HTTP_FETCH_RECEIPT.json",
+      "sha256": "0001121982eea0db828c7e4b36c82e2f96be8739b48e6fa637857cfa68415b4b",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/README.md",
+      "sha256": "08f67235258972b195385a9eb58ba98a4f1fc1f1abc19a7d1a0f169dbdbbd763",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/clean/transit_events.csv",
+      "sha256": "17895fedd71c7535f18ac540b28d91a462ae8d1805e915a293e26fa3dade7aac",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/evidence/fetch_receipt.json",
+      "sha256": "8c2f9cc97b75a7fa6564ba88e122447d37caafb877c2b521aeb1f2a77736810e",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/evidence/putuo_selected_tool_excerpt.txt",
+      "sha256": "0e6c6aa28eb2e9d2116bf3f2335f3865d1014e66f784994d3920cba9a8e7baae",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/evidence/search_and_scope_receipt.json",
+      "sha256": "835ddbe7f5b29cb48cd88df711ae09629632f570fc5d57ea497d019899020f1a",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/transit_events/2026-10-19-daily/raw/putuo_20260828.html",
+      "sha256": "bee5a5ed74fb976988d2b38e634c4e75bcc5a9d2b4f09dea2da678bcc0a5c765",
+      "passed": true
+    }
+  ],
+  "physical_rows": 1,
+  "planning_rows": 2,
+  "original_files_obtained": 0,
+  "independent_source_review": {
+    "physical": "Root web tool open turn271view1 lines3,129-150 verified source row19 and definitions",
+    "planning": "Root web tool open turn271view0 lines0,4,22,26 verified selected event text"
+  },
+  "admission_flags_unchanged": true,
+  "limitations": "Project credit date not acceptance; zero score semantics unknown; road section opening not rail operation; tool excerpts do not establish historical original versions."
+}
