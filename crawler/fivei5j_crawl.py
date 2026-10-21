@@ -61,7 +61,8 @@ def num(v):
 
 
 def crawl(city, max_pages=100, start=1):
-    conn = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB, timeout=30)
+    conn.execute("PRAGMA busy_timeout=30000")
     conn.execute("""CREATE TABLE IF NOT EXISTS fact_5i5j_listing(
       listing_id TEXT PRIMARY KEY, city TEXT, community TEXT, bizcircle TEXT,
       total_price REAL, unit_price REAL, area REAL, layout TEXT, orientation TEXT,
@@ -85,7 +86,9 @@ def crawl(city, max_pages=100, start=1):
             if not dh: continue
             d = parse_detail(dh)
             f = d["fields"]
-            conn.execute("""INSERT OR REPLACE INTO fact_5i5j_listing
+            for _retry in range(5):
+              try:
+                conn.execute("""INSERT OR REPLACE INTO fact_5i5j_listing
               (listing_id,city,community,bizcircle,total_price,unit_price,area,layout,
                orientation,floor,renovation,build_year,building_type,property_type,
                publish_date,developer,property_mgmt,source,snapshot_date)
@@ -96,6 +99,9 @@ def crawl(city, max_pages=100, start=1):
                f.get("装修"), None, f.get("楼型"), f.get("规划用途"),
                f.get("发布"), f.get("开发商"), f.get("物业"),
                f"5i5j_{TODAY[:7]}", TODAY))
+                break
+              except sqlite3.OperationalError:
+                time.sleep(2)
             n += 1
         conn.commit()
         prog[city] = pg + 1
