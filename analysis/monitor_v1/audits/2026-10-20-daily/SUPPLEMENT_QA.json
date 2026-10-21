@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-20T09:06:31.504600+08:00",
+  "new_admitted_numeric_rows": 0,
+  "source_checks": [
+    {
+      "path": "data/supplement/rolling/district_demand/2026-10-20-daily/README.md",
+      "sha256": "645ec58a512e46b0d69a02dadf18431ba9c2e53a01f44d78f0a56335adedad5a",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/district_demand/2026-10-20-daily/VALIDATION.json",
+      "sha256": "16958effc3da9073d43955ac4fcb6beb0d6634dc7fe6b31239a09394235a4770",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/district_demand/2026-10-20-daily/clean/district_income_employment.csv",
+      "sha256": "c66e2e743ae443dfff5818b5fb44a4f4c42704e24611e2847c8e8235c4a70af2",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/district_demand/2026-10-20-daily/raw/retrieval_receipts.json",
+      "sha256": "ad2efa4b827d92a0ce014ea31c3349dd2e07c8753a9d823fed8ddf8bf8ce8f3e",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/supply/2026-10-20-daily/raw/putuo_202508_transactions.html",
+      "sha256": "29e464b2956cc5b4cb2e37eacd228e5b9ef762bacda5b14ae8f29c03615a73ea",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/supply/2026-10-20-daily/raw/haidian_202512_sales.html",
+      "sha256": "c730d2163e3a16e7fdc8618e0976a75cc31c6e5bafddac2f62e154ae3d6a30d0",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/supply/2026-10-20-daily/raw/search_receipt.json",
+      "sha256": "0a8ec0516183ee25b917c68b1d12c006ec8a95ac5f190e67e9c9e9ce3d7c31b0",
+      "passed": true
+    }
+  ],
+  "income_result": "blocked: public yearbook catalog403; web transport401; no backcalculation; receipts not government originals",
+  "supply_result": "0 admitted rows: saved Putuo transaction-flow page and Haidian sales-area page are not inventory; later web transport401; no inference of inventory absence",
+  "source_business_review": "Root inspected both saved raw HTML titles and relevant body/attachment labels; sales-flow definition rejected for inventory. Income file hashes and 0-row clean independently checked."
+}

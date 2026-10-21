@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-20T09:05:44.810702+08:00",
+  "source_sha256": {
+    "data/cleaned/daily/synced_rent_observations.csv": "c8738f8df89d53856c2f449775e7e2d931b9268fdd1e7c27354eda283f892da8",
+    "data/monitor/community_candidates.csv": "30419718c74b1d19de1b4bab5e7c7c4ba635cca7be0314a8d7887c79c0eeb8a5"
+  },
+  "output_sha256": "4297e043f141c0928c52c48a0e3c1401e8d3d3aa9eab2839f681a5423fd223f3",
+  "city_summary": {
+    "bj": {
+      "candidate_exact_names": 55,
+      "names_with_exact_rent_match": 2,
+      "matched_source_rows": 21,
+      "all_fee_fields_present_rows": 0,
+      "physical_identity_verified_rows": 0
+    },
+    "sh": {
+      "candidate_exact_names": 86,
+      "names_with_exact_rent_match": 3,
+      "matched_source_rows": 33,
+      "all_fee_fields_present_rows": 0,
+      "physical_identity_verified_rows": 0
+    }
+  },
+  "fee_field_set": [
+    "property_fee_included",
+    "deposit_amount",
+    "service_fee",
+    "lease_term"
+  ],
+  "limitations": [
+    "Exact string matches are screening candidates, not identity verification. Aliases can create false negatives; same names can create false positives.",
+    "Zero complete fee combinations means missing evidence, not free fees or zero expenses. Nonempty individual fields are not verified signed contract terms.",
+    "Candidate denominator is 141 city-name pairs from 168 candidate rows, not the universe of Beijing/Shanghai communities.",
+    "Source versions and multiple advertisements cannot be summed as independent homes; formatting cleanup does not grant model eligibility."
+  ]
+}

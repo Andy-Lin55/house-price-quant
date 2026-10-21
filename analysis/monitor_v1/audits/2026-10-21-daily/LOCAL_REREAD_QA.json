@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-21T09:02:00.171230+08:00",
+  "prior_clean_file": "data/cleaned/daily/synced_listing_nonprice_observations.csv",
+  "prior_clean_sha256": "c1127a4fef8f1f232f4b34b7421c00635a2d28b18566a48a80aae75f212bcf1e",
+  "current_extracted_file": "data/supplement/rolling/liquidity/clean/listing_nonprice_observations.csv",
+  "current_extracted_sha256": "ef6cab0f80de3774324e599e370c912c084cbe7f66577b5300119d83b7b9a70a",
+  "rows_compared": 14276,
+  "nonprice_payload_added": 0,
+  "nonprice_payload_removed": 0,
+  "available_at_metadata_changes": 14276,
+  "comparison_excluded_only": [
+    "available_at"
+  ],
+  "prior_synced_reconstruction": "Restored original values from _clean_changes and exact quarantined build_year_as_reported before comparing extracted fields. No source data edited.",
+  "change_log": "analysis/monitor_v1/audits/2026-10-21-daily/LOCAL_REREAD_METADATA_CHANGES.csv",
+  "change_log_sha256": "45d1dea2ef42328e6d30ad9f2d18f321288ef5ef6478ce542485d30b7485c79a",
+  "limitations": "Collector fingerprint uses input file stamps and candidate scope; this run triggered reread, not new payload evidence. available_at is current local acquisition, not verified first historical publication. Source metadata provenance is retained here without upgrading identity/history."
+}

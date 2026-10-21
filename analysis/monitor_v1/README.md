@@ -111,3 +111,13 @@ collect_nonprice.py 同时调用 collect_retained_transaction_nonprice.py，按�
 
 ## 全国社区月度汇总的缺口证据边界（2026-10-19）
 原始全国community_listing_2007_2023_national.csv仍完整保留在数据盘点中，但不参与房屋属性、挂牌路径或历史准入等缺口覆盖统计。该边界在gap_report读取缓存profile时应用，避免文件名listing导致社区月度汇总和广告页脚被误计为逐套住房或城市覆盖。原文件、所有字段和行、SHA及profile不删除或改写；需要京沪社区月度价格研究时另行明确口径，不因此提升任何模型准入。
+
+## 新保留导出非价格验收（2026-10-21）
+价格工作流新落盘的安居客原始CSV不符合旧collect_nonprice的英文列结构，已单独提取至rolling/liquidity/retained_anjuke_nonprice_20261021。保留source_row_number及原字段；area/建年仅解析明示单位，电梯只认原始详情明确“有/无电梯”，不使用衍生clean布尔值推断缺失。日期为当前本地观察，原广告、历史、身份、空间、模型准入均0。已取得原始CSV字节不等于取得广告原网页。
+
+可复现提取脚本及逐行验收在analysis/monitor_v1/audits/2026-10-21-daily；本次是定向转换，未改旧自动提取器。该源若变化，需先复核SHA和字段映射，再重跑转换，不能沿用旧准入。房天下新Parquet和325条地铁站表仍待候选非价格及CRS/来源验收，不能把坐标非空当可信空间连接。
+
+本日旧14276条提取的非价格载荷完全相同，仅current_local_acquisition时间变化；逐条旧/新时间和载荷SHA留在同日LOCAL_REREAD_METADATA_CHANGES.csv，不记作新住房、挂牌过程或Alpha证据。
+
+## 自动文件整理与交接（2026-10-21）
+clean_daily.py在保存清洗结果后调用organize_project.py，自动刷新根目录00_项目导航。只生成相对路径索引、离线可搜索首页、分类README、字节重复和待归类清单，不移动/删除原数据、不改来源清单或数据库。64MB以上与活动SQLite仅元数据；隐藏资料、凭据、浏览器目录、符号链接、WAL/SHM、缓存、备份不扫描。独立锁保证本机单写导航，手工交接JSON保留。手动刷新可运行 `python3 analysis/monitor_v1/organize_project.py --root .`，清洗另支持 `--root` 指定项目目录，便于隔离验证和跨设备运行。

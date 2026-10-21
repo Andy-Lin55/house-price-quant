@@ -103,7 +103,15 @@ def run(root=ROOT):
  lines += [f"| {t['table']} | {t['input_rows']} | {t['output_rows']} | {t['exact_duplicates_removed']} | {t['changed_rows']} | {t['review_rows']} |" for t in tables]
  lines += ['','待核验包含未通过来源校验、异常广告、来源数值冲突及字段解析问题，不代表这些行全部不可用于所有研究。坐标、真实身份、费用口径、历史版本等业务缺口仍需逐因子验收。','', '逐表来源/输出SHA、重复数和版本分组数见QUALITY.json。']
  (out/'LATEST.md').write_text('\n'.join(lines)+'\n')
+ # Refresh the read-only project navigator after the cleaned inputs are saved.
+ import importlib.util
+ organizer_path=Path(__file__).with_name('organize_project.py')
+ spec=importlib.util.spec_from_file_location('house_project_organizer',organizer_path)
+ organizer=importlib.util.module_from_spec(spec);spec.loader.exec_module(organizer)
+ report['organization']=organizer.run(root)
  return report
 
 if __name__=='__main__':
- r=run();print(json.dumps({'status':r['status'],'tables':len(r['tables']),'input_rows':sum(t['input_rows'] for t in r['tables']),'output_rows':sum(t['output_rows'] for t in r['tables']),'changed_rows':sum(t['changed_rows'] for t in r['tables']),'review_rows':sum(t['review_rows'] for t in r['tables'])},ensure_ascii=False))
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--root',type=Path,default=ROOT);args=parser.parse_args()
+ r=run(args.root);print(json.dumps({'status':r['status'],'tables':len(r['tables']),'input_rows':sum(t['input_rows'] for t in r['tables']),'output_rows':sum(t['output_rows'] for t in r['tables']),'changed_rows':sum(t['changed_rows'] for t in r['tables']),'review_rows':sum(t['review_rows'] for t in r['tables']),'organization':r.get('organization',{})},ensure_ascii=False))

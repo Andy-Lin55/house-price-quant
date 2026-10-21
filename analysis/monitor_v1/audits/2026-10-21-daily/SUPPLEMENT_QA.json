@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-21T09:04:25.359030+08:00",
+  "source_checks": [
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/README.md",
+      "sha256": "cceae98672402f1c92c5072360eadeeafd853f7b5a71b6a62d1fb53397da4122",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/VALIDATION.json",
+      "sha256": "0622fbf58a544dcbefa7426843d639ca771c51c72676dc82caff0430373ad1ae",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/clean/rent_observations.csv",
+      "sha256": "d934570bb9eee5976d0a491dfdd90892acb1ffdd6d56ab4ed3d83129edc999c2",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/raw/huma_taiwu_receipt.json",
+      "sha256": "cc7c0d8331017e2fb7d8dfd65b2fee3b7f59bfc406dadedd63a0d05934a11777",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/raw/meiyuan_5i5j_receipt.json",
+      "sha256": "13222fba395677b3d9392c4b117b7616af06c88b38b90f5c14ca421590059175",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/raw/meiyuan_centanet.html",
+      "sha256": "f9c78afc71c1b67934b7042f602dd4abd9776ad68fbab57cebad1ee5ea541e20",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/rent/2026-10-21-daily/raw/meiyuan_centanet_receipt.json",
+      "sha256": "e92bee116ebf72c1b2cd1a468ea8c5c99db3bebe6af7b8325258c1f97501144c",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/README.md",
+      "sha256": "6fcc5989800ba836933c7a88d6496e4a7d0eb2700c3329386097f140109e24b4",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/VALIDATION.md",
+      "sha256": "c2df0a9d57e6aa82f445fe9471ac1e716218cea1f2b978be748a8815aeeede10",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/clean/community_attributes.csv",
+      "sha256": "dc330816f04868117108e819fca4182d29d429bbffb0906c79fb8e652d5c5112",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/raw/candidate_review.csv",
+      "sha256": "c03377450853cea60476f87e7888528ee75c103022b4c9823057bbc2c4b6defd",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/raw/fetch_receipts.json",
+      "sha256": "55ed12bcf9f3c36b0d92f2a79716ff1e491740f70f767fb075223f1b7466a0fb",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/raw/preflight.json",
+      "sha256": "42d44ad3fc1c4a348c470dae0564b96bf84a6eda529ab417fa033e24235289ed",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/community/2026-10-21-daily/raw/web_tool_receipts.json",
+      "sha256": "6028c14b431ef2c80390699ac20b0dda88754e1d563beb0fa17b61dd76d22949",
+      "passed": true
+    },
+    {
+      "path": "data/raw/kaggle/sh_anjuke_2024_listing.csv",
+      "sha256": "cea62c4a7838c60b127fab6ef5a61e3b57876279a30b8d5d42272ce6a51657f7",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/liquidity/retained_anjuke_nonprice_20261021/clean/listing_nonprice_observations.csv",
+      "sha256": "f654059b5b3d877814a88ae6bc559992aa2d4b29938e027f3b9d26147527df69",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/liquidity/retained_anjuke_nonprice_20261021/VALIDATION.json",
+      "sha256": "2d626eae6d7b50f7c41c4eebc468127eb6dce594674de3b8d55493bc487789a7",
+      "passed": true
+    },
+    {
+      "path": "data/supplement/rolling/liquidity/retained_anjuke_nonprice_20261021/README.md",
+      "sha256": "72d13aa3a5086b4fb107bd9272448f7b9c3cd7dd7a5b41729943e4f9c5d16d05",
+      "passed": true
+    },
+    {
+      "path": "analysis/monitor_v1/audits/2026-10-21-daily/extract_retained_anjuke_nonprice.py",
+      "sha256": "f519b9778058948d325297b186f58f603406e72dbe246dba6350be71a2b23c9f",
+      "passed": true,
+      "sha256_before_portability_edit": "c69aa779d0b2b3fd6df5cef0e22e9d9e41f611aaa1bcbdb4e1e0c6f5c0da0560",
+      "reason": "Only ROOT changed from machine-specific absolute path to project-relative parents[4]; no data extraction rerun or data changes."
+    }
+  ],
+  "retained_nonprice_rows": 1324,
+  "candidate_exact_names": 51,
+  "new_public_rent_rows": 0,
+  "new_verified_coordinate_rows": 0,
+  "all_retained_rows_independently_checked_against_raw_source": true,
+  "example_source_transform_review": {
+    "raw_input_row": 2,
+    "derived_input_row": 2,
+    "title_equal": true,
+    "community_equal": true,
+    "raw_area": "17.7㎡",
+    "derived_area": "17",
+    "raw_elevator_detail": "有电梯",
+    "derived_elevator_boolean": "False",
+    "derived_sha256": "1a164a7fef2a4d7b37f9bf1d79f7e2daab9556232563b1d5c29f487ead5788c9",
+    "decision": "raw explicit detail used; derived bool not trusted; same record position/title is mapping evidence, not physical-home identity"
+  },
+  "pending_raw_sources": [
+    "data/raw/fang/sh_2025_fang_listing.parquet: nonprice candidate extraction still pending",
+    "data/raw/sh/metro_stations.csv: numeric coordinates have no CRS/source metadata; not spatial admitted",
+    "data/raw/kaggle/sh_2024_clean.csv and sh_anjuke_2024_clean.csv: derivative overlap and field mappings not admitted as extra observations"
+  ],
+  "limitations": "1324 retained advertisement source rows are not independent homes or model-ready labels. No original ad pages, history or identity verification. Both public themes blocked; receipts are not observations.",
+  "reproducible_project_root_verified": true
+}
