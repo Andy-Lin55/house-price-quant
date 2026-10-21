@@ -28,8 +28,10 @@ jobs:
           $HOME/.local/bin/uv pip install --system playwright pandas
           python -m playwright install --with-deps chromium
 
-      - name: Run fangdi collector
-        run: python crawler/fangdi_daily.py
+      - name: Run fangdi collector (allow failure, 海外IP可能超时)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python crawler/fangdi_daily.py || echo "fangdi unavailable from overseas IP"
 
       - name: Commit data back (增量CSV, 可入git)
         run: |
