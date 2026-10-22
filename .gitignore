@@ -23,3 +23,5 @@ data/raw/*
 !data/raw/sh/
 data/raw/sh/*
 !data/raw/sh/fangdi_*.json
+!data/processed/fact_fang_listing_*.csv
+!data/processed/fact_5i5j_listing_*.csv
