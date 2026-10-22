@@ -55,8 +55,8 @@ def parse_card(txt):
 
 
 def crawl(city="sh", max_pages=100, start=1):
-    conn = sqlite3.connect(DB, timeout=30)
-    conn.execute("PRAGMA busy_timeout=30000")
+    conn = sqlite3.connect(DB, timeout=60)
+    conn.execute("PRAGMA busy_timeout=60000")
     conn.execute("""CREATE TABLE IF NOT EXISTS fact_fang_listing(
       listing_id TEXT PRIMARY KEY, city TEXT, community TEXT, location TEXT,
       layout TEXT, area REAL, floor TEXT, orientation TEXT, total_price REAL,
@@ -66,10 +66,10 @@ def crawl(city="sh", max_pages=100, start=1):
     pg = prog.get(city, start)
     n = 0
     with sync_playwright() as p:
-        b = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
+        b = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled", "--disable-web-security"])
         ctx = b.new_context(
-            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            locale="zh-CN")
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+            locale="zh-CN", viewport={"width": 1920, "height": 1080})
         page = ctx.new_page()
         while pg <= max_pages:
             url = f"https://{city}.esf.fang.com/house/i3{pg}/"
